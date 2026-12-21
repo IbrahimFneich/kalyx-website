@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T00:00:00Z",
+  "title": "Design System: Kalyx",
+  "extensions": {
+    "colorMeta": {
+      "burgundy": {
+        "role": "primary",
+        "displayName": "Kalyx Burgundy",
+        "canonical": "#6B1E33",
+        "tonalRamp": [
+          "#231B1E",
+          "#6B1E33",
+          "#AA5768",
+          "#D99AA8",
+          "#F8E1E5"
+        ],
+        "note": "Ramp is the brand's own burgundy family (fixed shades only); no synthesized tints."
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Calyx Gold",
+        "canonical": "#E3B23C",
+        "tonalRamp": [
+          "#976F1B",
+          "#E3B23C",
+          "#FBE9C6"
+        ],
+        "note": "Brand gold family. Never text on white."
+      },
+      "rose": {
+        "role": "tertiary",
+        "displayName": "Rose",
+        "canonical": "#AA5768",
+        "tonalRamp": [
+          "#6B1E33",
+          "#AA5768",
+          "#D99AA8",
+          "#F8E1E5"
+        ]
+      },
+      "bronze": {
+        "role": "tertiary",
+        "displayName": "Bronze",
+        "canonical": "#976F1B",
+        "tonalRamp": [
+          "#976F1B",
+          "#E3B23C",
+          "#FBE9C6"
+        ]
+      },
+      "light-gold": {
+        "role": "tertiary",
+        "displayName": "Light Gold",
+        "canonical": "#FBE9C6",
+        "tonalRamp": [
+          "#976F1B",
+          "#E3B23C",
+          "#FBE9C6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#231B1E",
+          "#625A5D",
+          "#E3DCDE",
+          "#F6F4F0",
+          "#FFFFFF"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F6F4F0",
+        "tonalRamp": [
+          "#231B1E",
+          "#625A5D",
+          "#E3DCDE",
+          "#F6F4F0",
+          "#FFFFFF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#231B1E",
+        "tonalRamp": [
+          "#231B1E",
+          "#625A5D",
+          "#E3DCDE",
+          "#F6F4F0",
+          "#FFFFFF"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#625A5D",
+        "tonalRamp": [
+          "#231B1E",
+          "#625A5D",
+          "#E3DCDE",
+          "#F6F4F0",
+          "#FFFFFF"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#E3DCDE",
+        "tonalRamp": [
+          "#231B1E",
+          "#625A5D",
+          "#E3DCDE",
+          "#F6F4F0",
+          "#FFFFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only.",
+        "arabic": {
+          "fontFamily": "Alexandria, Montserrat, Arial, sans-serif",
+          "lineHeight": 1.35,
+          "letterSpacing": "0"
+        }
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The h1 of every inner page.",
+        "arabic": {
+          "fontFamily": "Alexandria, Montserrat, Arial, sans-serif",
+          "lineHeight": 1.5
+        }
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headlines (h2).",
+        "arabic": {
+          "fontFamily": "Alexandria, Montserrat, Arial, sans-serif",
+          "lineHeight": 1.5
+        }
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "h3, case names, the signs list.",
+        "arabic": {
+          "fontFamily": "Alexandria, Montserrat, Arial, sans-serif",
+          "lineHeight": 1.5
+        }
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductions and prose, 64-72ch.",
+        "arabic": {
+          "fontFamily": "Noto Sans Arabic, Inter, Arial, sans-serif",
+          "fontSize": "19px",
+          "lineHeight": "34px"
+        }
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text.",
+        "arabic": {
+          "fontFamily": "Noto Sans Arabic, Inter, Arial, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "28px"
+        }
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase supplied labels: pillar names, case numbers, fact terms, table head. Never an invented kicker.",
+        "arabic": {
+          "fontFamily": "Alexandria, Montserrat, Arial, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "22px",
+          "letterSpacing": "0",
+          "textTransform": "none"
+        }
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, privacy notes, copyright."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Large burgundy counts: levels and stages 56px (44px phone), areas 44px, area badge clamp(96px, 13vw, 190px) (88px phone), key figures 40/48."
+      }
+    },
+    "shadows": [],
+    "lines": [
+      {
+        "name": "hairline",
+        "value": "1px solid #E3DCDE",
+        "purpose": "Divides list items, rows, cards and the header."
+      },
+      {
+        "name": "opening-rule",
+        "value": "2px solid #6B1E33",
+        "purpose": "Opens a list, table or numbered set."
+      },
+      {
+        "name": "gold-rule",
+        "value": "32px x 4px #E3B23C, 16px above",
+        "purpose": "Above a section headline, closing headline or key figure."
+      },
+      {
+        "name": "error-ring",
+        "value": "inset 0 0 0 1px #6B1E33",
+        "purpose": "Thickens an invalid field's border; a line, not depth."
+      },
+      {
+        "name": "focus",
+        "value": "2px solid #6B1E33, offset 3px, radius 2px (gold on burgundy)",
+        "purpose": "Keyboard focus everywhere."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-brand",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Every transition and the rise."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Colour and border changes on buttons, chips, cards, nav."
+      },
+      {
+        "name": "nudge",
+        "value": "translate 4px, 0.3s",
+        "purpose": "Arrow slides in reading direction on hover."
+      },
+      {
+        "name": "rise",
+        "value": "arm-in 0.9s, from translateY(130px), stagger 0.14s + 0.12s",
+        "purpose": "The calyx rise arms on load; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "fold-menu",
+        "value": "1080px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The burgundy action; every request leads to the contact form.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Request a consultation</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 2px solid var(--burgundy, #6B1E33); border-radius: 6px; background: var(--burgundy, #6B1E33); color: #FFFFFF; font: 600 15px/20px Montserrat, Arial, sans-serif; text-decoration: none; transition: background-color .2s cubic-bezier(.16,1,.3,1), border-color .2s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { background: #231B1E; border-color: #231B1E; } .ds-btn:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary action beside a primary.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">View our services</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 2px solid #6B1E33; border-radius: 6px; background: #FFFFFF; color: #6B1E33; font: 600 15px/20px Montserrat, Arial, sans-serif; text-decoration: none; transition: background-color .2s cubic-bezier(.16,1,.3,1), color .2s cubic-bezier(.16,1,.3,1); } .ds-btn-ghost:hover { background: #6B1E33; color: #FFFFFF; } .ds-btn-ghost:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; }"
+    },
+    {
+      "name": "Gold Button on Burgundy",
+      "kind": "button",
+      "refersTo": "button-on-burgundy",
+      "description": "The one main button inside a burgundy closing field.",
+      "html": "<div class=\"ds-cta\"><a class=\"ds-btn-gold\" href=\"#\">Request a consultation</a></div>",
+      "css": ".ds-cta { padding: 32px; background: #6B1E33; } .ds-btn-gold { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border: 2px solid #E3B23C; border-radius: 6px; background: #E3B23C; color: #6B1E33; font: 600 15px/20px Montserrat, Arial, sans-serif; text-decoration: none; transition: background-color .2s cubic-bezier(.16,1,.3,1); } .ds-btn-gold:hover { background: #FBE9C6; border-color: #FBE9C6; } .ds-btn-gold:focus-visible { outline: 2px solid #E3B23C; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Burgundy label, gold underline, arrow that slides in reading direction.",
+      "html": "<a class=\"ds-link\" href=\"#\">More about us<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/24px Montserrat, Arial, sans-serif; color: #6B1E33; text-decoration: underline 2px #E3B23C; text-underline-offset: 7px; } .ds-link svg { transition: translate .3s cubic-bezier(.16,1,.3,1); } .ds-link:hover { text-decoration-color: currentColor; } .ds-link:hover svg { translate: 4px 0; } .ds-link:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Work filter by area.",
+      "html": "<button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Marketing and Brand</button> <button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">All</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid #E3DCDE; border-radius: 6px; background: #FFFFFF; color: #231B1E; font: 600 13px/20px Montserrat, Arial, sans-serif; cursor: pointer; transition: border-color .2s cubic-bezier(.16,1,.3,1); } .ds-chip:hover { border-color: #6B1E33; } .ds-chip[aria-pressed=\"true\"] { border-color: #6B1E33; background: #6B1E33; color: #FFFFFF; } .ds-chip:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field with required hint and a text error.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-f\">Full name<span>Required</span></label><input id=\"ds-f\" type=\"text\"></div>",
+      "css": ".ds-field { display: grid; gap: 8px; } .ds-field label { display: flex; justify-content: space-between; font: 600 14px/20px Montserrat, Arial, sans-serif; color: #231B1E; } .ds-field label span { font: 400 12px/18px Inter, Arial, sans-serif; color: #625A5D; } .ds-field input { min-height: 48px; padding: 11px 14px; border: 1px solid #625A5D; border-radius: 6px; background: #FFFFFF; color: #231B1E; font: 400 16px/24px Inter, Arial, sans-serif; } .ds-field input:hover { border-color: #6B1E33; } .ds-field input:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; } .ds-field input[aria-invalid=\"true\"] { border-color: #6B1E33; box-shadow: inset 0 0 0 1px #6B1E33; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Header links with the gold current-page bar.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">About us</a><a href=\"#\">Services</a><a href=\"#\" class=\"ds-lang\">العربية</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 26px; padding: 16px 0; border-bottom: 1px solid #E3DCDE; background: #FFFFFF; } .ds-nav a { padding-block: 8px 5px; border-bottom: 3px solid #FFFFFF; font: 600 14px/20px Montserrat, Arial, sans-serif; color: #231B1E; text-decoration: none; transition: color .2s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover { color: #6B1E33; } .ds-nav a[aria-current] { color: #6B1E33; border-bottom-color: #E3B23C; } .ds-nav .ds-lang { color: #6B1E33; font-family: Alexandria, Montserrat, Arial, sans-serif; } .ds-nav a:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; }"
+    },
+    {
+      "name": "Case Card",
+      "kind": "card",
+      "refersTo": "case-card",
+      "description": "Selected-work card: label, name, areas, result, arrow.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-label\">Case 1</span><h3>Retail chain</h3><p class=\"ds-areas\">Operations; Digital Solutions</p><p class=\"ds-result\"><span class=\"ds-slot\">[percentage]</span> fewer inventory discrepancies</p></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 14px; max-width: 340px; padding: 28px 28px 68px; border: 1px solid #E3DCDE; border-radius: 6px; background: #FFFFFF; color: #231B1E; font: 400 15px/24px Inter, Arial, sans-serif; text-decoration: none; transition: border-color .2s cubic-bezier(.16,1,.3,1); } .ds-card:hover { border-color: #6B1E33; } .ds-card:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; } .ds-card h3 { margin: 0; font: 600 20px/28px Montserrat, Arial, sans-serif; color: #6B1E33; } .ds-card p { margin: 0; } .ds-label { font: 600 12px/16px Montserrat, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #6B1E33; } .ds-areas { color: #625A5D; } .ds-result { font-weight: 600; } .ds-slot { padding: 1px 6px; border: 1px dashed #976F1B; border-radius: 4px; background: #FBE9C6; color: #6B1E33; font-weight: 600; font-size: .9em; }"
+    },
+    {
+      "name": "Numbered Level Row",
+      "kind": "custom",
+      "description": "Large burgundy numeral, line icon, heading and text under a 2px burgundy rule.",
+      "html": "<ol class=\"ds-levels\"><li><div class=\"ds-top\"><span class=\"ds-num\">1</span><svg viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H10l-5 4v-4H4z\"/><path d=\"M8 9h8M8 12h5\"/></svg></div><h3>Consulting</h3><p>We study where you stand.</p></li><li><div class=\"ds-top\"><span class=\"ds-num\">2</span></div><h3>Implementation</h3><p>We turn plans into results.</p></li></ol>",
+      "css": ".ds-levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 2px solid #6B1E33; font: 400 15px/24px Inter, Arial, sans-serif; color: #231B1E; } .ds-levels li { padding: 28px 32px 4px 0; } .ds-levels li + li { padding-inline-start: 32px; border-inline-start: 1px solid #E3DCDE; } .ds-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; color: #6B1E33; } .ds-num { font: 700 56px/56px Montserrat, Arial, sans-serif; font-variant-numeric: lining-nums tabular-nums; } .ds-levels h3 { margin: 0 0 8px; font: 600 20px/28px Montserrat, Arial, sans-serif; color: #6B1E33; } .ds-levels p { margin: 0; }"
+    },
+    {
+      "name": "Calyx Rise",
+      "kind": "custom",
+      "description": "Four logo Y-arms stacked, rising into place once; one per page at most.",
+      "html": "<svg class=\"ds-rise\" viewBox=\"1250.25 536.25 414.75 555.75\" aria-hidden=\"true\"><g transform=\"translate(0 312)\"><path class=\"ds-arm\" style=\"--n:0\" fill=\"#AA5768\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 208)\"><path class=\"ds-arm\" style=\"--n:1\" fill=\"#FBE9C6\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 104)\"><path class=\"ds-arm\" style=\"--n:2\" fill=\"#6B1E33\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g><path class=\"ds-arm\" style=\"--n:3\" fill=\"#E3B23C\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g></svg>",
+      "css": ".ds-rise { display: block; width: 200px; height: auto; overflow: visible; } @media (prefers-reduced-motion: no-preference) { .ds-arm { animation: ds-arm-in .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--n) * .14s + .12s); } } @keyframes ds-arm-in { from { transform: translateY(130px); opacity: 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Structure",
+    "overview": "Kalyx is the structure around the client's success, so the site is a firm white grid set in burgundy type: calm, solid, precise, never loud. The page is a brand-book page. Paper and white grounds alternate band by band, hairlines divide content instead of boxes, and the one burgundy closing field holds the request. There are no photographs, no stock, and no decoration that the brand guidelines do not supply.\n\nThe only drawn shapes come from the logo's Y. The calyx rise is four stacked arms that rise into place once on load. The gold rule is a 32 x 4 px bar above a headline or a key figure. Every count the firm names (3 levels, 8 areas, 7 stages) is set as a large burgundy numeral. The brand's own line icons are the only pictograms. Missing client data shows as a marked light-gold slot, never as invented content.\n\nArabic and English are equals. The Arabic pages are a full right-to-left mirror with their own typefaces and roomier leading. Arrows flip to follow the reading direction.",
+    "keyCharacteristics": [
+      "White and paper grounds, burgundy type, gold as a small accent only.",
+      "Flat colour: no gradients, glows, drop shadows or transparency tints.",
+      "Hairline dividers and 2 px burgundy top rules instead of cards and boxes.",
+      "Small corners (6 px) everywhere a corner exists.",
+      "Large burgundy numerals for every named count.",
+      "One calyx rise per page at most."
+    ],
+    "rules": [
+      {
+        "name": "The Fixed Shades Rule",
+        "body": "Only the twelve brand colours exist. No tints made with transparency, no new shades, no gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold Never On White Rule",
+        "body": "Gold never carries text on a white or paper ground. On light grounds gold is only a bar, rule or underline. Gold text appears only on burgundy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pillar Beside Its Name Rule",
+        "body": "The four service groups take burgundy, gold, rose and bronze as a bar (28 x 6 px) set beside the group's name. Numbers and text stay burgundy whatever the pillar.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headlines are in sentence case. Capitals appear only in the label role.",
+        "section": "typography"
+      },
+      {
+        "name": "The Burgundy Numeral Rule",
+        "body": "Every count the firm names is a large burgundy Montserrat 700 numeral. It is never coloured by its pillar and never boxed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Is Copy Rule",
+        "body": "The uppercase label role carries copy that the content supplies: group names, case numbers, field and fact terms. It is never an invented kicker above a section headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Rise Rule",
+        "body": "At most one calyx rise per page. It appears on Home and How we work.",
+        "section": "layout"
+      },
+      {
+        "name": "The Gold Rule Rule",
+        "body": "A 32 x 4 px gold bar sits 16 px above a section headline, a closing headline or a key figure. It is the only ornament a headline gets.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lines Not Lifts Rule",
+        "body": "Separation comes from a hairline or a ground change, never from elevation. Hover changes a border or an underline colour, never the shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open each section with the 32 x 4 px gold rule above the headline, 16 px of space between them.",
+      "Do set every named count as a large burgundy Montserrat 700 numeral with lining tabular figures.",
+      "Do keep corners at 6 px (4 px for slots).",
+      "Do separate items with 1 px line hairlines and open lists with a 2 px burgundy top rule.",
+      "Do place a pillar's colour bar beside its group name, and keep the numbers and text burgundy.",
+      "Do put gold text and the gold button only on burgundy grounds.",
+      "Do mirror the whole layout for Arabic and flip directional arrows.",
+      "Do show missing client data as a light-gold slot."
+    ],
+    "donts": [
+      "Don't use gradients, glows, drop shadows or transparency tints. Colour stays flat.",
+      "Don't set gold text on white or paper. Don't set any text in light rose.",
+      "Don't place more than one calyx rise on a page, and don't use the logo's arms pattern as a texture.",
+      "Don't add photographs, stock imagery, flowers, petals or pink surfaces.",
+      "Don't set an uppercase kicker above a section headline. The label role carries supplied copy only.",
+      "Don't retype, recolour, box or rotate the logo. Use only the supplied files, with the wordmark at 80 px wide or more.",
+      "Don't colour a numeral by its pillar."
+    ]
+  }
+}
