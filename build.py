@@ -378,7 +378,7 @@ def how(p):
 def work(p):
     c, w, ui = p.c, p.c["work"], p.c["ui"]
     chips = [f'<button type="button" class="chip" data-filter="" aria-pressed="true">{e(ui["all"])}</button>']
-    chips += [f'<button type="button" class="chip p{area["group"]}" data-filter="{area["id"]}" aria-pressed="false"><i></i>{p.t(area["name"])}</button>'
+    chips += [f'<button type="button" class="chip" data-filter="{area["id"]}" aria-pressed="false">{p.t(area["name"])}</button>'
               for area in c["areas"]]
     rows = []
     for case in c["cases"]:
