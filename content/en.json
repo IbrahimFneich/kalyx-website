@@ -1,0 +1,977 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "site": {
+    "name": "Kalyx",
+    "formEndpoint": "",
+    "nav": {
+      "home": "Home",
+      "about": "About Us",
+      "services": "Services",
+      "how": "How We Work",
+      "work": "Our Work",
+      "contact": "Contact Us"
+    },
+    "cta": "Request a consultation",
+    "langSwitch": "العربية",
+    "footerBlurb": "Kalyx. Business development & executive consulting. Your partner for success.",
+    "footerDetails": [
+      "[phone]",
+      "[email address]",
+      "[address]"
+    ],
+    "copyright": "© [year] Kalyx. All rights reserved.",
+    "notFound": "We couldn't find this page. Go back to the home page or contact us.",
+    "titleSuffix": " | Kalyx"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "all": "All",
+    "filter": "Filter by service area",
+    "optional": "Optional",
+    "select": "Select",
+    "errEmail": "Enter a valid email address.",
+    "errPhone": "Enter a valid phone number.",
+    "preview": "Preview only: the form is not connected to an inbox yet, so nothing was sent.",
+    "pending": "To be replaced with real data before launch",
+    "noCases": "No cases in this area yet.",
+    "sending": "Sending",
+    "errors": {
+      "name": "Enter your full name.",
+      "email": "Enter your email address.",
+      "phone": "Enter your phone number.",
+      "area": "Choose a service area.",
+      "needs": "Tell us briefly what you need."
+    }
+  },
+  "levels": [
+    {
+      "name": "Consulting",
+      "text": "We study where you stand and deliver the recommendations and plans your decisions rest on."
+    },
+    {
+      "name": "Implementation",
+      "text": "We turn plans into tangible results, alongside your team or on its behalf."
+    },
+    {
+      "name": "Training",
+      "text": "We transfer the knowledge and skills your team needs to carry the work forward on its own."
+    }
+  ],
+  "levelsLong": [
+    {
+      "name": "Consulting",
+      "text": "Studying the current situation, diagnosing challenges and opportunities, and delivering analysis-based recommendations, plans, and solutions, so that decisions can be made on clear grounds."
+    },
+    {
+      "name": "Implementation",
+      "text": "Turning plans and recommendations into tangible reality by working directly with teams or on their behalf, and managing and tracking each phase until the agreed results are delivered."
+    },
+    {
+      "name": "Training",
+      "text": "Transferring knowledge and skills to individuals and teams through training programs designed around their needs, supporting lasting results and the ability to continue the work independently."
+    }
+  ],
+  "groups": [
+    {
+      "name": "Direction and Leadership",
+      "areas": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Internal Foundations",
+      "areas": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Market and Growth",
+      "areas": [
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Enablement and Protection",
+      "areas": [
+        7,
+        8
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": 1,
+      "slug": "strategy-governance",
+      "group": 1,
+      "name": "Strategy and Governance",
+      "short": "We define strategic direction, build the governance framework, and oversee plan implementation.",
+      "intro": "Strategy sets where the business is heading. Governance sets who decides and who is accountable along the way. We work on both together so your vision becomes a plan you can implement and track.",
+      "whenLabel": "When you need it",
+      "when": [
+        "The business is growing, but its direction for the coming years is unclear",
+        "Authorities overlap and decisions stall",
+        "Plans get made, but no one follows through on them"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Defining strategic direction",
+        "Developing the organizational structure",
+        "Building the governance framework",
+        "Defining authorities and responsibilities",
+        "Overseeing plan implementation and measuring results"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Diagnosing your strategic and organizational position, developing the plan, and building the governance framework."
+        },
+        {
+          "name": "Implementation",
+          "text": "Supporting management in rolling out the plan, restructuring the organization, and tracking performance indicators."
+        },
+        {
+          "name": "Training",
+          "text": "Preparing management teams in strategic planning and governance practices."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": 2,
+      "slug": "leadership-human-capital",
+      "group": 1,
+      "name": "Leadership and Human Capital",
+      "short": "We advise leaders, develop management teams, and build human resources systems.",
+      "intro": "Every plan depends on the people who lead it and the people who carry it out. We support leaders in their decisions and build the teams and systems that manage and develop talent.",
+      "whenLabel": "When you need it",
+      "when": [
+        "You need an independent view you can trust before a major decision",
+        "Leadership is passing from one generation, or one stage, to the next",
+        "A key leadership role is vacant and the business can't afford to wait"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Advising executive leaders",
+        "Developing senior management teams",
+        "Planning leadership succession",
+        "Building human resources systems",
+        "Attracting talent",
+        "Providing interim management when needed"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Direct advice to leaders, management team assessments, and succession plans."
+        },
+        {
+          "name": "Implementation",
+          "text": "Building human resources systems, recruiting talent, and stepping in as interim management."
+        },
+        {
+          "name": "Training",
+          "text": "Programs to develop leaders and senior management teams."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": 3,
+      "slug": "financial-management",
+      "group": 2,
+      "name": "Financial Management",
+      "short": "We prepare financial plans and feasibility studies, control costs, and prepare financing files.",
+      "intro": "Sound decisions need clear numbers. We help you see your finances as they are, plan for what's ahead, and present your business to lenders and investors with a convincing file.",
+      "whenLabel": "When you need it",
+      "when": [
+        "Before launching a new venture or an expansion that needs a feasibility study",
+        "Costs are rising and the cause is unclear",
+        "You are seeking financing or bringing in an investor"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Preparing financial plans and feasibility studies",
+        "Developing budgets and periodic reports",
+        "Controlling costs",
+        "Preparing financing and investment files"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Financial analysis, feasibility studies, and financial plans."
+        },
+        {
+          "name": "Implementation",
+          "text": "Preparing budgets and periodic reports, controlling costs, and preparing financing files."
+        },
+        {
+          "name": "Training",
+          "text": "Preparing your team to read financial reports and build budgets."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": 4,
+      "slug": "operations",
+      "group": 2,
+      "name": "Operations",
+      "short": "We reengineer processes, improve efficiency, and prepare you for international certifications.",
+      "intro": "This is where plans become daily work. We review how work actually flows, remove what slows it down, and build the processes and indicators that keep performance in view.",
+      "whenLabel": "When you need it",
+      "when": [
+        "Errors keep repeating and deliveries run late",
+        "You are required to obtain an international certification",
+        "You are launching a new venture that needs full preparation before it opens"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Analyzing and reengineering operational processes",
+        "Improving efficiency and quality control",
+        "Implementing performance indicators",
+        "Preparing for international certifications (ISO and similar)",
+        "Establishing new ventures and readying them for operation"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Process analysis, gap assessment against certification requirements, and improvement recommendations."
+        },
+        {
+          "name": "Implementation",
+          "text": "Redesigning and rolling out processes, documenting systems, and supporting you through the external audit."
+        },
+        {
+          "name": "Training",
+          "text": "Preparing teams for the new processes and for internal auditing."
+        }
+      ],
+      "note": "A note on certifications: We prepare you to obtain certification; we do not grant it. Certification is granted by independent accreditation bodies."
+    },
+    {
+      "id": 5,
+      "slug": "marketing-brand",
+      "group": 3,
+      "name": "Marketing and Brand",
+      "short": "We research the market, build the brand, and run its marketing and advertising campaigns.",
+      "intro": "Your brand is what the market remembers about you. We start by understanding the market and the audience, then build the brand and carry it through the channels its audience actually uses.",
+      "whenLabel": "When you need it",
+      "when": [
+        "Your product is good, but the market doesn't know it",
+        "You are launching a new brand or refreshing an existing one",
+        "Your marketing budget is spent without measurable results"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Conducting market research",
+        "Defining market positioning and target segments",
+        "Building the brand and its identity, and managing its presence",
+        "Designing visual identity and marketing materials",
+        "Digital marketing",
+        "Managing marketing and advertising campaigns"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Market research, positioning, and target segments."
+        },
+        {
+          "name": "Implementation",
+          "text": "Building the brand and designing its visual identity, digital marketing, and campaign management."
+        },
+        {
+          "name": "Training",
+          "text": "Preparing marketing teams to manage the brand and its digital channels."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": 6,
+      "slug": "sales-commercial-expansion",
+      "group": 3,
+      "name": "Sales and Commercial Expansion",
+      "short": "We identify growth opportunities, build the sales system, and form strategic partnerships.",
+      "intro": "Growth needs new opportunities and a system that can turn them into revenue. We identify where you can expand and build the sales approach that gets you there.",
+      "whenLabel": "When you need it",
+      "when": [
+        "Sales have plateaued and won't move past a ceiling",
+        "You are considering a new market or a new sales channel",
+        "Sales depend on individuals rather than a system"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Identifying opportunities for growth and market expansion",
+        "Building the sales system",
+        "Developing pricing strategies",
+        "Forming strategic partnerships"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Analyzing growth opportunities, reviewing pricing, and drawing up the expansion plan."
+        },
+        {
+          "name": "Implementation",
+          "text": "Building the sales system, opening new markets, and forming partnerships."
+        },
+        {
+          "name": "Training",
+          "text": "Preparing sales teams in selling and negotiation skills."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": 7,
+      "slug": "digital-solutions",
+      "group": 4,
+      "name": "Digital Solutions",
+      "short": "We identify the right systems, build them, and support them after delivery.",
+      "intro": "The right system saves time and brings your numbers into view. We start with what your business needs, then select or build the system, and stay with it after delivery.",
+      "whenLabel": "When you need it",
+      "when": [
+        "Sales and inventory are tracked in scattered spreadsheets that don't match",
+        "Your website doesn't reflect the size and seriousness of your business",
+        "Off-the-shelf systems don't fit the way you work"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Identifying the systems that fit business objectives",
+        "Websites",
+        "Point-of-sale (POS) systems",
+        "Enterprise resource planning (ERP) systems",
+        "Custom software",
+        "Technical support and maintenance after delivery"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Analyzing your needs and identifying the right systems."
+        },
+        {
+          "name": "Implementation",
+          "text": "Developing and deploying websites and systems, followed by technical support and maintenance."
+        },
+        {
+          "name": "Training",
+          "text": "Training users until the systems become part of daily work."
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": 8,
+      "slug": "risk-management-business-continuity",
+      "group": 4,
+      "name": "Risk Management and Business Continuity",
+      "short": "We identify risks, develop mitigation plans, and prepare business continuity plans.",
+      "intro": "Every business is exposed to disruption. The difference between a business that stumbles and one that gets through a crisis is preparation. We help you see risks before they happen and be ready for them.",
+      "whenLabel": "When you need it",
+      "when": [
+        "Operations stop at the first emergency",
+        "Regulators introduce new compliance requirements",
+        "The business depends on a single supplier, system, or person"
+      ],
+      "whatLabel": "What we deliver",
+      "what": [
+        "Identifying and assessing strategic, financial, and operational risks",
+        "Developing risk mitigation plans",
+        "Preparing and testing business continuity plans",
+        "Building compliance systems for regulatory requirements",
+        "Managing crises when they occur"
+      ],
+      "howLabel": "How we deliver it",
+      "how": [
+        {
+          "name": "Consulting",
+          "text": "Identifying and assessing risks, then developing mitigation plans."
+        },
+        {
+          "name": "Implementation",
+          "text": "Preparing and testing business continuity plans, building compliance systems, and managing crises when they occur."
+        },
+        {
+          "name": "Training",
+          "text": "Preparing management teams to manage risk and handle crises."
+        }
+      ],
+      "note": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "slug": "retail-chain",
+      "name": "Retail chain",
+      "areas": [
+        4,
+        7
+      ],
+      "areasText": "Operations; Digital Solutions",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "levelsText": "Consulting, implementation, and training",
+      "resultLine": "[percentage]% fewer inventory discrepancies within [period]",
+      "client": "[client name], [number] branches",
+      "challenge": "Inconsistent inventory and pricing across branches, and no unified reporting.",
+      "delivered": "Redesigned inventory procedures, a unified point-of-sale system linked to the ERP system, and training for branch teams.",
+      "result": "[percentage]% reduction in inventory discrepancies within [period].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 2,
+      "slug": "family-business",
+      "name": "Family business",
+      "areas": [
+        1,
+        2
+      ],
+      "areasText": "Strategy and Governance; Leadership and Human Capital",
+      "levels": [
+        1,
+        2
+      ],
+      "levelsText": "Consulting and implementation",
+      "resultLine": "[actual result]",
+      "client": "[client name], [sector] sector",
+      "challenge": "Management passing to the second generation without clear authorities.",
+      "delivered": "A governance framework, a family charter, a new organizational structure, and support for the incoming management.",
+      "result": "[actual result].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 3,
+      "slug": "government-entity",
+      "name": "Government entity",
+      "areas": [
+        4
+      ],
+      "areasText": "Operations",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "levelsText": "Consulting, implementation, and training",
+      "resultLine": "[standard number] certification within [period]",
+      "client": "[entity name]",
+      "challenge": "The need to obtain an international certification within a set deadline.",
+      "delivered": "Gap assessment, process documentation, internal auditor training, and support through the external audit.",
+      "result": "[standard number] certification obtained within [period].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 4,
+      "slug": "distribution-company",
+      "name": "Distribution company",
+      "areas": [
+        5,
+        6
+      ],
+      "areasText": "Marketing and Brand; Sales and Commercial Expansion",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "levelsText": "Consulting, implementation, and training",
+      "resultLine": "[percentage]% sales growth within [period]",
+      "client": "[client name], [sector] sector",
+      "challenge": "Stagnant sales and dependence on a limited number of customers.",
+      "delivered": "Market positioning, a refreshed brand identity, a new sales system, and sales team training.",
+      "result": "[percentage]% sales growth and [number] new customers within [period].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 5,
+      "slug": "startup",
+      "name": "Startup",
+      "areas": [
+        3
+      ],
+      "areasText": "Financial Management",
+      "levels": [
+        1,
+        2
+      ],
+      "levelsText": "Consulting and implementation",
+      "resultLine": "Funding of [amount]",
+      "client": "[client name], [sector] sector",
+      "challenge": "The need for funding to expand, without a financial plan that convinces investors.",
+      "delivered": "A feasibility study, a [number]-year financial plan, and a complete investment file.",
+      "result": "Funding of [amount] obtained from [funding party].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 6,
+      "slug": "group-of-companies",
+      "name": "Group of companies",
+      "areas": [
+        8
+      ],
+      "areasText": "Risk Management and Business Continuity",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "levelsText": "Consulting, implementation, and training",
+      "resultLine": "[actual result]",
+      "client": "[client name], [number] subsidiaries",
+      "challenge": "Operations halting at every emergency for lack of a risk and continuity plan.",
+      "delivered": "A risk register, a business continuity plan, a compliance system, and crisis management training for management teams.",
+      "result": "[actual result].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 7,
+      "slug": "election-campaign",
+      "name": "Election campaign for governor",
+      "areas": [
+        1,
+        5,
+        3
+      ],
+      "areasText": "Strategy and Governance; Marketing and Brand; Financial Management",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "levelsText": "Consulting, implementation, and training",
+      "resultLine": "[actual result]",
+      "client": "[candidate name], [governorate] elections [year]",
+      "challenge": "Running a full election campaign from planning to election day within a fixed timeline and budget.",
+      "delivered": "Campaign strategy and message, voter research and opinion polling, visual identity and media materials, media and digital presence management, organization and training of the field team and volunteers, and campaign budget management.",
+      "result": "[actual result: winning the seat or share of the vote].",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    },
+    {
+      "id": 8,
+      "slug": "factory-from-the-ground-up",
+      "name": "Building a factory from the ground up",
+      "areas": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "areasText": "Most of the eight service areas",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "levelsText": "Consulting, implementation, and training",
+      "resultLine": "Production within [period], products in [number] cooperative stores",
+      "client": "[client name], [product type] manufacturing",
+      "challenge": "Turning a product idea into a working factory with products on the shelves of cooperative stores.",
+      "delivered": "Feasibility study and financial plan, site selection and production line setup, licensing and quality certifications, team building and training, ERP implementation, brand building and packaging design, and negotiating product listings with cooperative stores.",
+      "result": "Production started within [period], with [number] products listed in [number] cooperative stores.",
+      "testimonial": "\"[testimonial text]\" - [name and title]"
+    }
+  ],
+  "caseLabels": {
+    "client": "Client",
+    "challenge": "Challenge",
+    "delivered": "What we delivered",
+    "levels": "Levels",
+    "result": "Result",
+    "testimonial": "Client testimonial"
+  },
+  "areaCta": {
+    "text": "Let's talk about what you need in this area.",
+    "button": "Request a consultation"
+  },
+  "home": {
+    "title": "Kalyx | Your partner for success",
+    "description": "Kalyx is your partner for success: consulting, implementation, and training across eight areas, from strategy and governance to risk management.",
+    "hero": {
+      "headline": "Your partner for success",
+      "text": "We protect businesses while they take shape, strengthen them through strategy, and stand beside their leaders until what's possible becomes real.",
+      "primary": "Request a consultation",
+      "secondary": "View our services"
+    },
+    "brief": {
+      "heading": "About us in brief",
+      "text": "Kalyx is a business development and executive consulting firm. We bring consulting, implementation, and training together in a single firm across eight integrated service areas, so we remain a partner at every stage until success is achieved.",
+      "link": "More about us"
+    },
+    "philosophy": {
+      "heading": "Our philosophy in two lines",
+      "quote": "We're not the bloom. We're what makes the bloom possible.",
+      "text": "Our name comes from the calyx: the structure that protects a flower bud until it blooms. That is the role we play for every business we work with.",
+      "link": "The story behind our name"
+    },
+    "levels": {
+      "heading": "Three service levels",
+      "intro": "Every service area is offered at three levels, on their own or combined in one integrated path."
+    },
+    "areas": {
+      "heading": "Eight service areas",
+      "intro": "Eight areas in four groups, from overall direction down to the finest operational detail.",
+      "note": "Each area links to its own page."
+    },
+    "why": {
+      "heading": "Why Kalyx",
+      "items": [
+        {
+          "name": "One firm, three levels",
+          "text": "Those who make the recommendation also implement it and train on it."
+        },
+        {
+          "name": "Eight service areas under one roof",
+          "text": "One team that sees the whole picture, so solutions never conflict."
+        },
+        {
+          "name": "Solutions built on diagnosis",
+          "text": "We start by understanding where you stand, then select or build what fits."
+        },
+        {
+          "name": "Foundation before growth",
+          "text": "We secure the internal foundations before expanding in the market."
+        },
+        {
+          "name": "Results that last",
+          "text": "We transfer knowledge to your team so success does not depend on our presence."
+        }
+      ]
+    },
+    "numbers": {
+      "heading": "Kalyx in numbers",
+      "items": [
+        {
+          "value": "[number]",
+          "label": "completed projects"
+        },
+        {
+          "value": "[number]",
+          "label": "sectors"
+        },
+        {
+          "value": "[number]",
+          "label": "consultants and specialists"
+        },
+        {
+          "value": "[number]",
+          "label": "years of combined experience"
+        }
+      ]
+    },
+    "work": {
+      "heading": "Selected work",
+      "button": "See all our work",
+      "selected": [
+        1,
+        2,
+        8
+      ]
+    },
+    "testimonial": {
+      "heading": "Client testimonial",
+      "text": "\"[testimonial text]\" - [name, title, organization]"
+    },
+    "cta": {
+      "headline": "Every partnership begins with a first meeting.",
+      "text": "Tell us about your goals, and we'll propose what fits them.",
+      "button": "Request a consultation"
+    }
+  },
+  "about": {
+    "title": "About Us | Kalyx",
+    "description": "Meet Kalyx: the story behind our name, our philosophy, our vision and values, and the team you'll work with.",
+    "heading": "About Us",
+    "paragraphs": [
+      "Kalyx is a business development and executive consulting firm. Founded in [year] in [city], we serve [geographic scope]. We help build, grow, and protect businesses across eight integrated service areas, from strategy and governance to risk management and business continuity.",
+      "We bring consulting, implementation, and training together in a single firm, so we remain a partner at every stage until success is achieved."
+    ],
+    "story": {
+      "heading": "Our Name and Philosophy",
+      "paragraphs": [
+        "Kalyx is the Greek root of the word calyx: the outer ring of sepals that surrounds a flower bud and protects it before it blooms. From the calyx we take our name and its three meanings: protection, potential, and foundation.",
+        "Before any flower blooms, it's held by something most people never notice — the calyx. It's the quiet structure that protects the bud while it's still forming, still fragile, still becoming what it's meant to be. It doesn't rush the process. It doesn't take credit for the bloom. It simply holds the conditions steady until growth is ready to show itself.",
+        "That's the role we choose for ourselves. Every business, before its success is visible to the market, is still a bud — full of potential, but exposed. We exist to be the structure around that potential: protecting it through uncertainty, strengthening it through strategy, and standing beside it in the work of leadership, until what was possible becomes real."
+      ],
+      "quote": "We're not the bloom. We're what makes the bloom possible."
+    },
+    "vmv": {
+      "heading": "Vision, Mission, and Values",
+      "visionLabel": "Vision",
+      "vision": "To be the partner businesses trust with their future in [geographic scope].",
+      "missionLabel": "Mission",
+      "mission": "We stand with businesses at every stage: we advise to make the path clear, implement to turn plans into results, and transfer the knowledge that preserves what has been achieved.",
+      "valuesLabel": "Values",
+      "values": [
+        {
+          "name": "Protection",
+          "text": "We safeguard the interests of those we work with and keep their business confidential."
+        },
+        {
+          "name": "Partnership",
+          "text": "We commit to the outcome as a partner would. The success of those we work with is the measure of our own."
+        },
+        {
+          "name": "Patience",
+          "text": "We give every stage the preparation it deserves, neither rushing what is not ready nor delaying what is due."
+        },
+        {
+          "name": "Humility",
+          "text": "We work in the background and leave the credit to those who earned it."
+        },
+        {
+          "name": "Excellence",
+          "text": "We deliver work that can be built upon, whether in consulting, implementation, or training."
+        },
+        {
+          "name": "Integrity",
+          "text": "We say what we believe is right, even when it is not what people want to hear."
+        }
+      ]
+    },
+    "team": {
+      "heading": "Our Team",
+      "text": "The Kalyx team brings together consultants and specialists who combine advisory expertise with hands-on experience in managing and operating businesses. Their specializations cover our eight service areas, so each project is assigned a team suited to its nature and needs.",
+      "specLabel": "Team specializations",
+      "specs": [
+        "Strategy, governance, and risk management",
+        "Leadership and human capital development",
+        "Financial management and feasibility studies",
+        "Operations, quality, and certification systems",
+        "Marketing, brand, and sales",
+        "Software and digital systems development",
+        "Training and capacity building"
+      ],
+      "numbersLabel": "The team in numbers",
+      "numbers": [
+        {
+          "value": "[number]",
+          "label": "consultants and specialists"
+        },
+        {
+          "value": "[number]",
+          "label": "years of combined experience"
+        },
+        {
+          "value": "[number]",
+          "label": "professional certifications held by team members"
+        }
+      ]
+    },
+    "cta": {
+      "text": "See what we offer in each area, or contact us directly.",
+      "primary": "View our services",
+      "secondary": "Request a consultation"
+    }
+  },
+  "services": {
+    "title": "Services | Kalyx",
+    "description": "Eight service areas offered at three levels: consulting, implementation, and training. See what Kalyx delivers in each area.",
+    "intro": "We offer our services across eight areas and at three levels. You can start with any area at any level, or work with us along one integrated path from diagnosis to operation.",
+    "levels": {
+      "heading": "Service Levels",
+      "intro": "Every service area is offered at three levels. Each level can be engaged on its own, or all three can be combined in one integrated path."
+    },
+    "who": {
+      "heading": "Who We Serve",
+      "items": [
+        {
+          "name": "Entrepreneurs and startups",
+          "text": "From idea to launch on a sound foundation."
+        },
+        {
+          "name": "Small and medium-sized businesses",
+          "text": "Organizing the work and preparing for the next stage of growth."
+        },
+        {
+          "name": "Family businesses",
+          "text": "Governance, separating ownership from management, and generational succession."
+        },
+        {
+          "name": "Large companies and groups",
+          "text": "Transformation, expansion, and restructuring projects."
+        },
+        {
+          "name": "Shops and the retail sector",
+          "text": "Sales systems, inventory control, and process organization."
+        },
+        {
+          "name": "Government and public entities",
+          "text": "Performance improvement, governance, and capacity building."
+        },
+        {
+          "name": "Nonprofit organizations",
+          "text": "Financial planning, governance, and performance measurement."
+        },
+        {
+          "name": "Individuals",
+          "text": "Leaders and professionals seeking advice or training."
+        }
+      ]
+    },
+    "sectors": {
+      "label": "Sectors we serve",
+      "value": "[list of sectors]"
+    }
+  },
+  "how": {
+    "title": "How We Work | Kalyx",
+    "description": "Seven clear stages, from the first meeting to follow-up after handover. See how Kalyx works with you.",
+    "intro": "We work the same way whatever the service area: we understand first, agree on what we'll deliver, then implement and measure. Every project moves through seven stages, applied in full or in part depending on the service level agreed.",
+    "stagesHeading": "The seven stages",
+    "stages": [
+      {
+        "name": "First meeting",
+        "text": "We listen to the goals and challenges and determine whether we are the right firm to help."
+      },
+      {
+        "name": "Proposal and scope",
+        "text": "We define the scope of work, phases, timeline, deliverables, and cost clearly before any commitment."
+      },
+      {
+        "name": "Diagnosis",
+        "text": "We study the current situation through data, interviews, and site visits to reach the roots of the challenges and identify where the opportunities lie."
+      },
+      {
+        "name": "Recommendations and implementation plan",
+        "text": "We present our findings and the available options, then agree on the solution and the plan to apply it."
+      },
+      {
+        "name": "Implementation",
+        "text": "We work with the team according to the plan, with regular reports showing what has been done and what remains."
+      },
+      {
+        "name": "Training and knowledge transfer",
+        "text": "We prepare the team to operate what has been built and carry it forward."
+      },
+      {
+        "name": "Handover and follow-up",
+        "text": "We hand over the deliverables, measure results against the agreed objectives, and stay in touch for support and development."
+      }
+    ],
+    "faqHeading": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Can we engage you for one service level only?",
+        "a": "Yes. You can engage us for consulting, implementation, or training on its own, or for all three combined in one integrated path."
+      },
+      {
+        "q": "Does every project go through all seven stages?",
+        "a": "The stages apply in full or in part depending on the service level agreed. A training project, for example, doesn't need what a project running from diagnosis to operation does."
+      },
+      {
+        "q": "When will we know the cost and timeline?",
+        "a": "Before any commitment. The proposal sets out the scope of work, phases, timeline, deliverables, and cost clearly."
+      },
+      {
+        "q": "Who works on the project?",
+        "a": "Each project is assigned a team suited to its nature and needs, drawn from consultants and specialists across our eight service areas."
+      },
+      {
+        "q": "Do you work with individuals and government entities?",
+        "a": "Yes. We work with entrepreneurs, companies of every size, shops, government entities, nonprofit organizations, and individuals."
+      },
+      {
+        "q": "How do you handle confidentiality?",
+        "a": "Safeguarding the interests of those we work with and keeping their business confidential is one of our core values. [Add confidentiality agreement details here, if any]"
+      },
+      {
+        "q": "What happens after the project ends?",
+        "a": "We hand over the deliverables, measure results against the agreed objectives, and stay in touch for support and development."
+      }
+    ],
+    "cta": {
+      "text": "The first step is a meeting where we listen to your goals.",
+      "button": "Request a consultation"
+    }
+  },
+  "work": {
+    "title": "Our Work | Kalyx",
+    "description": "Projects Kalyx has delivered in strategy, operations, marketing, and digital solutions, with their results and client testimonials.",
+    "intro": "Here are selected projects from our work, with the challenge we started from and the result we reached.",
+    "areasLabel": "Service areas",
+    "levelsLabel": "Levels",
+    "caseLabel": "Case",
+    "resultLineLabel": "Result in one line",
+    "clients": {
+      "heading": "Our clients",
+      "value": "[client logos or names, grouped by sector]"
+    },
+    "cta": {
+      "text": "Have a similar project? Let's start with a meeting to hear your goals.",
+      "button": "Request a consultation"
+    }
+  },
+  "contact": {
+    "title": "Contact Us | Kalyx",
+    "description": "Every partnership begins with a first meeting. Contact Kalyx to request a consultation in any of our eight service areas.",
+    "intro": "Every partnership begins with a first meeting. Contact us so we can listen to your goals and propose what fits them.",
+    "response": "We respond to requests within [response time].",
+    "form": {
+      "heading": "Consultation request form",
+      "fields": {
+        "name": "Full name",
+        "company": "Company or organization",
+        "email": "Email",
+        "phone": "Phone",
+        "area": "Service area",
+        "level": "Service level",
+        "needs": "Tell us about your needs"
+      },
+      "notSure": "Not sure yet",
+      "required": "Required",
+      "submit": "Send request",
+      "confirm": "Thank you. We've received your request and will contact you within [response time].",
+      "error": "We couldn't send your request. Please try again or email us at [email address].",
+      "privacy": "We use your details only to respond to your request and never share them with third parties."
+    },
+    "detailsHeading": "Contact details",
+    "details": [
+      {
+        "label": "Address",
+        "value": "[city, street, building, floor]"
+      },
+      {
+        "label": "Phone",
+        "value": "[phone number]"
+      },
+      {
+        "label": "WhatsApp",
+        "value": "[WhatsApp number]"
+      },
+      {
+        "label": "Email",
+        "value": "[email address]"
+      },
+      {
+        "label": "Working hours",
+        "value": "[days, from hour to hour]"
+      },
+      {
+        "label": "Social media",
+        "value": "[LinkedIn, Instagram, Facebook]"
+      },
+      {
+        "label": "Map",
+        "value": "[link to the office location on the map]"
+      }
+    ]
+  }
+}
