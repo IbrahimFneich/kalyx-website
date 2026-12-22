@@ -1,7 +1,8 @@
 // Kalyx website: the Testing switch. Off, the site is as it is. On, anyone can pin a comment to a spot on a page.
 // Comments are shared by everyone: one Supabase table with no sign-in, whose rules are in comments.sql. Each comment
-// keeps the layout it was written in, Desktop or Phone. When testing ends, take this file's <script> out of
-// shell() in build.py: the switch, the pins and the list all go with it.
+// keeps the layout it was written in, Desktop or Phone. With the switch on, every section can also be shown in three
+// arrangements: 1 is the site as built, 2 and 3 are in layouts.css, and a pick is shared by everyone (the "layouts"
+// table, layouts.sql). When testing ends, take this file's <script> out of the page: all of it goes with it.
 (() => {
   if (window.top !== window.self) return;                        // never inside the admin's preview frame
   const script = document.currentScript;
@@ -9,6 +10,7 @@
   const API = "https://rglftsypffoezwljvohg.supabase.co/rest/v1/comments";
   const KEY = "sb_publishable_urnlOdfvHOPYAYqvidsOaQ_XgWKMVuH";  // publishable on purpose: the table's rules do the guarding
   const PHONE = "(max-width: 860px)";                            // the site's one-column layout
+  const LOOKS = API.replace(/comments$/, "layouts");              // the arrangement picked for each section
   const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
   const lang = document.documentElement.lang === "ar" ? "ar" : "en";
@@ -25,6 +27,7 @@
       loadErr: "The comments could not be loaded. Check the connection, then press Refresh.",
       saveErr: "This was not saved. Check the connection and try again.",
       lost: "Its spot is not on screen at this width.",
+      look: "Layout", lookErr: "Not saved",
     },
     ar: {
       testing: "اختبار", add: "تعليق", cancel: "إلغاء", comments: "التعليقات", pin: "تعليق",
@@ -38,6 +41,7 @@
       loadErr: "تعذّر تحميل التعليقات. تحقّق من الاتصال ثم اضغط «تحديث».",
       saveErr: "لم يُحفظ. تحقّق من الاتصال وحاول مجددًا.",
       lost: "موضعه غير ظاهر على هذا العرض.",
+      look: "التخطيط", lookErr: "لم يُحفظ",
     },
   }[lang];
 
@@ -86,8 +90,8 @@
     return !path || path.endsWith("/") ? `${path}index.html` : path;
   })();
 
-  const send = async (method, query, body, prefer) => {
-    const response = await fetch(API + query, {
+  const send = async (method, query, body, prefer, table = API) => {
+    const response = await fetch(table + query, {
       method,
       headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", ...(prefer && { Prefer: prefer }) },
       body: body && JSON.stringify(body),
@@ -117,8 +121,30 @@
     } catch { return null; }
   };
 
+  // ---- the sections of this page. Pages built from one template (the eight areas, the cases) share their picks,
+  // and so do the two languages. A section is named by its place on the page and styled by what it holds.
+  const TEMPLATE = (() => {
+    const name = page.replace(/^[a-z]{2}\//, "").replace(/\.html$/, "");
+    return name === "index" ? "home" : name.startsWith("services/") ? "area" : name.startsWith("work/") ? "case" : name;
+  })();
+  const KINDS = [                                                // the first mark a section is or holds names its kind
+    ["hero", ".hero"], ["cta", ".cta"], ["footer", ".site-footer"], ["areahead", ".area-head"], ["head", ".page-head"],
+    ["contact", ".request"], ["caselist", ".case-list"], ["cards", ".cards"], ["pillars", ".pillars"], ["stages", ".stages"],
+    ["faq", ".faq"], ["vmv", ".duo"], ["who", ".who"], ["reasons", ".reasons"], ["levels", ".levels"], ["team", ".sub + .figures"],
+    ["facts", ".wrap > .facts"], ["figures", ".figures"], ["testimonial", ".testimonial"], ["philosophy", ".split .quote"],
+    ["bigquote", ".quote.big"], ["bullets", ".signs, .ticks"],
+  ];
+  const sections = [...document.querySelectorAll("main > section, .site-footer")].map((node, index) => ({
+    node, toggle: null,
+    key: `${TEMPLATE}/${node.matches(".site-footer") ? "f" : index}`,
+    kind: (KINDS.find(([, mark]) => node.matches(mark) || node.querySelector(mark)) || ["text"])[0],
+  }));
+  const valid = (list) => Object.fromEntries(Object.entries(list || {}).filter(([key, look]) => /^[a-z-]{2,24}\/(\d{1,2}|f)$/.test(key) && [1, 2, 3].includes(look)));
+
   // ---- state
   let on = kept("kalyx-testing") === "1";
+  let picks = (() => { try { return valid(JSON.parse(kept("kalyx-testing-looks"))); } catch { return {}; } })();   // section key -> 1, 2 or 3; the last known picks show at once
+  const saving = new Map();                                      // picks on their way to the table: a refresh must not undo them
   let rows = [];                                                 // every row, hidden ones too: they keep the numbers steady
   let failed = false;                                            // the last load did not work
   let armed = false;                                             // the next click on the page places a comment
@@ -148,6 +174,7 @@
   const root = el("div", { class: "kt" }, layer, outline, bar, hint, card, side);
   layer.append(draftPin);
   const pins = new Map();
+  const looksCss = el("link", { rel: "stylesheet", href: new URL("layouts.css", script.src).href });
 
   const where = (item, base) => {                                // the comment's spot, measured from the layer's corner
     const node = find(item.selector);
@@ -186,6 +213,66 @@
     if (!spot || spot.high) return;
     const room = device() === "phone" ? innerHeight * 0.3 : innerHeight - card.offsetHeight - 24;
     if (spot.y < 124 || spot.y - 44 > room) scrollBy({ top: spot.y - Math.max(124, innerHeight * 0.3) });
+  };
+
+  // ---- layouts
+  const allOpen = (node, yes) => node.querySelectorAll("details").forEach((item) => {   // layout 3 of the questions shows every answer
+    if (yes && item.dataset.ktName == null) {
+      item.dataset.ktName = item.getAttribute("name") || "";      // a shared name lets only one be open
+      item.removeAttribute("name");
+      item.open = true;
+    } else if (!yes && item.dataset.ktName != null) {
+      if (item.dataset.ktName) item.setAttribute("name", item.dataset.ktName);
+      delete item.dataset.ktName;
+      item.open = false;
+    }
+  });
+  const dress = () => {                                          // each section in its picked layout, with its switch; off, the site as built
+    if (on && !looksCss.isConnected) document.head.append(looksCss);
+    for (const section of sections) {
+      const look = on ? picks[section.key] || 1 : 1;
+      if (on) section.node.dataset.kind = section.kind; else delete section.node.dataset.kind;
+      if (look > 1) section.node.dataset.look = look; else delete section.node.dataset.look;
+      if (section.kind === "faq") allOpen(section.node, look === 3);
+      if (!on) {
+        if (section.toggle) section.toggle.remove();
+        section.toggle = null;
+        continue;
+      }
+      if (!section.toggle) {
+        section.toggle = el("div", { class: "kt kt-looks", role: "group", "aria-label": T.look },
+          el("span", { text: T.look }),
+          [1, 2, 3].map((number) => el("button", { type: "button", text: String(number), "aria-label": `${T.look} ${number}`, onclick: () => pick(section, number) })),
+          el("b", { role: "alert", text: T.lookErr, hidden: true }));
+        section.node.append(section.toggle);
+      }
+      section.toggle.querySelectorAll("button").forEach((button, index) => button.setAttribute("aria-pressed", String(index + 1 === look)));
+    }
+  };
+  const pick = async (section, look) => {
+    const before = picks[section.key] || 1;
+    if (look === before) return;
+    const row = `?key=eq.${encodeURIComponent(section.key)}`;
+    picks[section.key] = look;
+    saving.set(section.key, look);
+    section.toggle.lastChild.hidden = true;
+    draw();
+    try {
+      const changed = await send("PATCH", row, { choice: look }, "return=representation", LOOKS);
+      if (!changed.length) {                                     // the first pick for this section makes its row
+        await send("POST", "", { key: section.key, choice: look }, "return=representation", LOOKS).catch((error) => {
+          if (error.message !== "409") throw error;              // someone made the row a moment ago: change theirs
+          return send("PATCH", row, { choice: look }, "return=minimal", LOOKS);
+        });
+      }
+      kept("kalyx-testing-looks", JSON.stringify(picks));
+    } catch {
+      picks[section.key] = before;
+      draw();
+      section.toggle.lastChild.hidden = false;                   // "Not saved", beside the switch
+    } finally {
+      if (saving.get(section.key) === look) saving.delete(section.key);
+    }
   };
 
   // ---- drawing
@@ -369,6 +456,7 @@
 
   const draw = (quiet) => {                                      // quiet: a refresh in the background
     drawBar();
+    dress();
     drawPins();
     drawCard(quiet);
     drawPanel();
@@ -378,8 +466,10 @@
   const load = async () => {
     try {
       // ponytail: one request brings every row, and the service stops at 1000. Page through them if testing ever gets there.
-      rows = (await send("GET", "?select=*&order=num.asc")).filter((row) => UUID.test(row.id))
-        .map((row) => ({ ...row, device: row.device === "phone" ? "phone" : "desktop" }));
+      const [list, looks] = await Promise.all([send("GET", "?select=*&order=num.asc"), send("GET", "?select=key,choice", undefined, undefined, LOOKS)]);
+      rows = list.filter((row) => UUID.test(row.id)).map((row) => ({ ...row, device: row.device === "phone" ? "phone" : "desktop" }));
+      picks = { ...valid(Object.fromEntries(looks.map((row) => [row.key, row.choice]))), ...Object.fromEntries(saving) };
+      kept("kalyx-testing-looks", JSON.stringify(picks));
       failed = false;
     } catch { failed = true; }
     draw(true);
@@ -421,8 +511,9 @@
   const startDraft = (target, x, y) => {
     const anchor = target.ownerSVGElement || target;             // a drawing counts as one thing
     const box = anchor.getBoundingClientRect();
+    const section = anchor.closest("[data-look]");               // a comment says which layout it was made on
     open = { draft: {
-      selector: pathTo(anchor), spot: describe(anchor),
+      selector: pathTo(anchor), spot: `${describe(anchor)}${section ? ` · layout ${section.dataset.look}` : ""}`,
       fx: between((x - box.left) / (box.width || 1), 0, 1), fy: between((y - box.top) / (box.height || 1), 0, 1),
     } };
     arm(false);
@@ -456,7 +547,7 @@
 
   // ---- listening
   document.addEventListener("click", (event) => {                // while armed, a click on the page places a comment and does nothing else
-    if (!armed || root.contains(event.target)) return;
+    if (!armed || event.target.closest(".kt")) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     startDraft(event.target, event.clientX, event.clientY);
@@ -465,7 +556,7 @@
     if (on) [60, 400].forEach((wait) => setTimeout(place, wait));
   });
   document.addEventListener("mousemove", (event) => {
-    if (!armed || root.contains(event.target)) return void (outline.hidden = true);
+    if (!armed || event.target.closest(".kt")) return void (outline.hidden = true);
     const box = (event.target.ownerSVGElement || event.target).getBoundingClientRect(), base = layer.getBoundingClientRect();
     Object.assign(outline.style, { left: `${box.left - base.left}px`, top: `${box.top - base.top}px`, width: `${box.width}px`, height: `${box.height}px` });
     outline.hidden = false;

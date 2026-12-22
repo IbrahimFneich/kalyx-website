@@ -2,7 +2,7 @@
 version: 1
 slug: "assets-testing-js"
 primary_target: "assets/testing.js"
-related_targets: ["assets/testing.css","comments.sql"]
+related_targets: ["assets/testing.css","assets/layouts.css","comments.sql","layouts.sql"]
 ---
 
 # Surface brief: the Testing switch
@@ -24,5 +24,7 @@ FORM: pins on the page, a card beside the pin, a list at the far edge (a sheet a
 FINISH: driven in a hidden browser at 1440, 1280, 1000 and 390 px in English and Arabic; not sent to the finish reviewer.
 
 Signature: the pin's shape says where it was written. Round and burgundy for a desktop layout, tall and gold for a phone layout.
+
+Layout switch (added later): with Testing on, every section and the footer carries a three-way switch on its top edge, at the end of the content column: a white strip with the word Layout and the numerals 1, 2, 3, the chosen one filled burgundy. It straddles the section's edge so it never sits on content. Layouts 2 and 3 are in `assets/layouts.css` (23 kinds of section, two each): rows, tiles, a burgundy or paper or light gold field, a centred column, a row to swipe on phones. They keep the site's tokens and never hide copy. A pick is shared through the `layouts` table. Checked in a hidden browser: every section in its three layouts at 1440, 1000 and 390 px, English and Arabic, and looked at on sheets.
 
 Unresolved: sign-in; pins are tied to an element's place in the page, so a comment can lose its spot when that part of the page is rebuilt.
