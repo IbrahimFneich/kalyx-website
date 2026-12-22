@@ -131,7 +131,8 @@ html[lang="ar"] :is(.kt-text, .kt-excerpt, .kt-field, .kt-empty) { font-size: 16
   .kt-panel { width: 100vw; border: 0; }
   .kt .kt-seg { padding-block: 12px 9px; }
   .kt-looks { height: 36px; }
-  .kt-looks > button { min-width: 40px; }
+  .kt-looks > button { min-width: 38px; }
+  .kt-looks > span { padding-inline: 10px 8px; }
   main > section:first-child > .kt-looks { top: 2px; height: 28px; }
   main > section:first-child > .kt-looks > button { min-width: 34px; }
 }
