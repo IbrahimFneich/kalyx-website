@@ -30,9 +30,9 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 body { margin: 0; background: var(--white); color: var(--ink); font: 400 15px/24px var(--text); caret-color: var(--burgundy); accent-color: var(--burgundy); }
 html[lang="ar"] body { font-size: 16px; line-height: 28px; }
 ::selection { background: var(--burgundy); color: var(--white); }
-.burgundy ::selection, .cta ::selection, .site-footer ::selection { background: var(--gold); color: var(--burgundy); }
+.burgundy ::selection, .cta ::selection, .site-header ::selection, .site-footer ::selection { background: var(--gold); color: var(--burgundy); }
 :focus-visible { outline: 2px solid var(--burgundy); outline-offset: 3px; border-radius: 2px; }
-.burgundy :focus-visible, .cta :focus-visible, .site-footer :focus-visible { outline-color: var(--gold); }
+.burgundy :focus-visible, .cta :focus-visible, .site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--gold); }
 
 h1, h2, h3, h4 { margin: 0; font-family: var(--head); color: var(--burgundy); text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-weight: 700; font-size: clamp(30px, 2.4vw + 18px, 40px); line-height: 1.2; }
@@ -52,7 +52,7 @@ html[lang="ar"] :is(.eyebrow, .pillar, .label, .facts dt, .details dt, .case-hea
 .ruled::before, .cta h2::before, .figures li::before { content: ""; display: block; width: 32px; height: 4px; background: var(--gold); margin-bottom: 16px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 30; padding: 10px 16px; background: var(--burgundy); color: var(--white); font: 600 14px/20px var(--head); border-radius: var(--r); }
+.skip { position: absolute; inset-inline-start: 12px; top: -80px; z-index: 30; padding: 10px 16px; background: var(--gold); color: var(--burgundy); font: 600 14px/20px var(--head); border-radius: var(--r); }
 .skip:focus { top: 12px; }
 .wrap { width: min(1160px, 100% - 2 * var(--gut)); margin-inline: auto; }
 .icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
@@ -78,17 +78,17 @@ html[lang="ar"] :is(.eyebrow, .pillar, .label, .facts dt, .details dt, .case-hea
 [dir="rtl"] .link:hover .icon.go { translate: -4px 0; }
 [dir="rtl"] .link:hover .icon.back { translate: 4px 0; }
 
-/* ---------- header: wordmark at the start, menu, language, the button that never leaves */
-.site-header { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+/* ---------- header: a burgundy bar with the reversed wordmark at the start, menu, language, the button that never leaves */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--burgundy); border-bottom: 1px solid var(--rose); color: var(--white); }
 .bar { display: flex; align-items: center; gap: 24px; min-height: 78px; }
 .brand { flex: none; margin-inline-end: auto; padding-block: 23px; }   /* clear space: the height of the x */
 .brand img { display: block; width: 104px; height: auto; }
 .nav { display: flex; align-items: center; gap: 26px; }
-.nav a { padding-block: 8px 5px; border-bottom: 3px solid var(--white); font: 600 14px/20px var(--head); color: var(--ink); text-decoration: none; white-space: nowrap; transition: color .2s var(--ease); }
-.nav a:hover { color: var(--burgundy); }
-.nav a[aria-current], .nav a.here { color: var(--burgundy); border-bottom-color: var(--gold); }
-.nav .lang, .site-footer .lang { color: var(--burgundy); font-family: "Alexandria", "Montserrat", Arial, sans-serif; }
-.menu-btn { display: none; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--burgundy); cursor: pointer; }
+.nav a { padding-block: 8px 5px; border-bottom: 3px solid transparent; font: 600 14px/20px var(--head); color: var(--white); text-decoration: none; white-space: nowrap; transition: color .2s var(--ease); }
+.nav a:hover { color: var(--gold); }
+.nav a[aria-current], .nav a.here { border-bottom-color: var(--gold); }
+.nav .lang, .site-footer .lang { color: var(--gold); font-family: "Alexandria", "Montserrat", Arial, sans-serif; }
+.menu-btn { display: none; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--white); cursor: pointer; }
 
 /* ---------- sections */
 .band { padding-block: clamp(48px, 6vw, 88px); }
@@ -208,8 +208,8 @@ html[lang="ar"] .testimonial blockquote p { line-height: 1.7; }
 .cta h2 { max-width: 24ch; font-weight: 700; font-size: clamp(28px, 2.4vw + 14px, 40px); line-height: 1.2; color: var(--white); }
 html[lang="ar"] .cta h2 { line-height: 1.5; }
 .cta .lead { max-width: 52ch; margin-top: 16px; }
-.cta .btn { border-color: var(--gold); background: var(--gold); color: var(--burgundy); }
-.cta .btn:hover { border-color: var(--light-gold); background: var(--light-gold); }
+.cta .btn, .site-header .btn { border-color: var(--gold); background: var(--gold); color: var(--burgundy); }   /* the main button on burgundy is gold */
+.cta .btn:hover, .site-header .btn:hover { border-color: var(--light-gold); background: var(--light-gold); }
 .cta .btn-ghost { border-color: var(--white); background: var(--burgundy); color: var(--white); }
 .cta .btn-ghost:hover { border-color: var(--white); background: var(--white); color: var(--burgundy); }
 .site-footer { border-top: 1px solid var(--rose); background: var(--burgundy); color: var(--white); }
@@ -302,9 +302,9 @@ html[lang="ar"] .privacy { font-size: 13px; line-height: 22px; }
   .brand img { width: 88px; }
   .nav { order: 9; flex: 1 0 100%; flex-wrap: wrap; gap: 0 20px; padding-bottom: 10px; }   /* without scripts the menu sits under the bar */
   .js .menu-btn { display: grid; }
-  .js .nav { display: none; position: absolute; inset-inline: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px var(--gut) 20px; border-bottom: 1px solid var(--line); background: var(--white); }
+  .js .nav { display: none; position: absolute; inset-inline: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px var(--gut) 20px; border-bottom: 1px solid var(--rose); background: var(--burgundy); }
   .js .nav.open { display: flex; }
-  .js .nav a { padding-block: 14px 11px; border-bottom: 3px solid var(--white); box-shadow: 0 1px 0 var(--line); font-size: 16px; line-height: 24px; }
+  .js .nav a { padding-block: 14px 11px; border-bottom: 3px solid transparent; box-shadow: 0 1px 0 var(--rose); font-size: 16px; line-height: 24px; }
   .js .nav a[aria-current], .js .nav a.here { border-bottom-color: var(--gold); box-shadow: none; }
   .reasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }

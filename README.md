@@ -98,5 +98,6 @@ The form checks the seven fields and shows the client's own confirmation and err
 - **Case pages** have no page title or search description in the copy. They use the case name and the challenge sentence.
 - **Home shows cases 1, 2 and 8** under "Selected work" (`home.work.selected` in the content files, editable in the admin).
 - **The case filter** on Our work is by service area. Case 8 ("most of the eight service areas") is listed under the six areas its deliverables name.
+- **The header is burgundy.** The guidelines do not fix its colour; the owner chose burgundy. It carries the reversed wordmark (`assets/wordmark-reversed.svg`), which is the supplied reversed logo without its tagline, and the gold button the guidelines give for a burgundy field.
 - **No photographs.** None were supplied, so the site uses none.
 - **The site root** opens Arabic for a browser set to Arabic and English for every other.

@@ -197,7 +197,7 @@
       {
         "name": "hairline",
         "value": "1px solid #E3DCDE",
-        "purpose": "Divides list items, rows, cards and the header."
+        "purpose": "Divides list items, rows and cards."
       },
       {
         "name": "opening-rule",
@@ -308,9 +308,9 @@
     {
       "name": "Navigation",
       "kind": "nav",
-      "description": "Header links with the gold current-page bar.",
+      "description": "Header links on burgundy, with the gold current-page bar.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">About us</a><a href=\"#\">Services</a><a href=\"#\" class=\"ds-lang\">العربية</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 26px; padding: 16px 0; border-bottom: 1px solid #E3DCDE; background: #FFFFFF; } .ds-nav a { padding-block: 8px 5px; border-bottom: 3px solid #FFFFFF; font: 600 14px/20px Montserrat, Arial, sans-serif; color: #231B1E; text-decoration: none; transition: color .2s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover { color: #6B1E33; } .ds-nav a[aria-current] { color: #6B1E33; border-bottom-color: #E3B23C; } .ds-nav .ds-lang { color: #6B1E33; font-family: Alexandria, Montserrat, Arial, sans-serif; } .ds-nav a:focus-visible { outline: 2px solid #6B1E33; outline-offset: 3px; }"
+      "css": ".ds-nav { display: flex; align-items: center; gap: 26px; padding: 16px 20px; border-bottom: 1px solid #AA5768; background: #6B1E33; } .ds-nav a { padding-block: 8px 5px; border-bottom: 3px solid transparent; font: 600 14px/20px Montserrat, Arial, sans-serif; color: #FFFFFF; text-decoration: none; transition: color .2s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover { color: #E3B23C; } .ds-nav a[aria-current] { border-bottom-color: #E3B23C; } .ds-nav .ds-lang { color: #E3B23C; font-family: Alexandria, Montserrat, Arial, sans-serif; } .ds-nav a:focus-visible { outline: 2px solid #E3B23C; outline-offset: 3px; }"
     },
     {
       "name": "Case Card",
