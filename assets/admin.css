@@ -1,0 +1,133 @@
+/* The Our work admin: a tool screen in the Kalyx look. It loads site.css first, so colours, buttons, fields
+   and the blank slot are the site's own. Sizes here are fixed, not fluid: this is a screen to work in. */
+
+.admin { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; }   /* text stays the site's 15/24 */
+.admin h1, .admin h2 { text-wrap: pretty; }
+.admin [hidden] { display: none; }
+
+/* ---------- top bar and the line that says what saving does */
+.ad-bar { display: flex; align-items: center; gap: 12px 20px; min-height: 64px; padding: 8px 24px; border-bottom: 1px solid var(--line); }
+.ad-brand { flex: none; }
+.ad-brand img { display: block; width: 88px; height: auto; }
+.ad-title { padding-inline-start: 20px; border-inline-start: 1px solid var(--line); font: 600 15px/24px var(--head); color: var(--ink); }
+.ad-status { margin-inline-start: auto; color: var(--muted); font-size: 13px; line-height: 20px; text-align: end; }
+.ad-site { font: 600 13px/20px var(--head); color: var(--burgundy); text-decoration: underline 2px var(--gold); text-underline-offset: 6px; white-space: nowrap; }
+.ad-site:hover { text-decoration-color: currentColor; }
+.ad-bar .btn:disabled { border-color: var(--line); background: var(--paper); color: var(--muted); cursor: default; }
+.ad-note { padding: 8px 24px; background: var(--light-gold); color: var(--burgundy); font-size: 13px; line-height: 20px; }
+
+/* ---------- three columns: the list, the form, the site */
+.ad-main { display: grid; grid-template-columns: 272px minmax(0, 1fr) 430px; min-height: 0; }
+.ad-list, .ad-edit, .ad-stage { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--light-rose) transparent; }
+.ad-list { padding-block: 20px 32px; border-inline-end: 1px solid var(--line); background: var(--paper); }
+.ad-h { margin: 0 20px 8px; font: 600 13px/20px var(--head); color: var(--muted); }
+.ad-rows + .ad-h, .ad-add + .ad-h { margin-top: 28px; }
+.ad-rows { list-style: none; margin: 0; padding: 0; }
+.ad-row { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 10px; width: 100%; padding: 10px 20px; border: 0; background: none; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.ad-row:hover, .ad-row[aria-current] { background: var(--white); }
+.ad-row:focus-visible { outline-offset: -2px; }
+.ad-row .num { grid-row: span 2; font-size: 20px; line-height: 26px; }
+.ad-name { overflow: hidden; font: 600 14px/22px var(--head); text-overflow: ellipsis; white-space: nowrap; }
+.ad-row[aria-current] .ad-name { color: var(--burgundy); }
+.ad-meta { grid-column: 2; overflow: hidden; color: var(--muted); font-size: 12px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.ad-row.off .ad-name { color: var(--muted); font-weight: 400; }
+.ad-row.plain { grid-template-columns: minmax(0, 1fr); }
+.ad-row.plain .ad-meta { grid-column: 1; }
+.ad-add { padding: 14px 20px 0; }
+.ad-add .btn { width: 100%; }
+.ad-add .icon { width: 18px; height: 18px; }
+
+.ad-edit { padding: 0 40px 72px; }
+.ad-edit:focus { outline: none; }
+.ad-inner { max-width: 860px; padding-top: 28px; }
+.ad-back { display: none; }
+.ad-head h1 { font-size: 28px; line-height: 36px; }
+.ad-where { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.ad-where a { color: var(--burgundy); text-decoration: underline 1px var(--gold); text-underline-offset: 4px; }
+.ad-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.ad-btn { min-height: 36px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); color: var(--ink); font: 600 13px/20px var(--head); cursor: pointer; transition: border-color .2s var(--ease); }
+.ad-btn:hover { border-color: var(--burgundy); }
+.ad-btn.danger { color: var(--burgundy); }
+.ad-btn:disabled { border-color: var(--line); background: var(--paper); color: var(--muted); cursor: default; }
+.ad-confirm { flex: 1 1 100%; color: var(--ink); }
+.ad-tip { margin-top: 20px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.ad-errors { margin-top: 20px; font-weight: 400; }
+.ad-errors p { font-weight: 600; }
+.ad-errors ul { margin: 8px 0 0; padding-inline-start: 18px; }
+.ad-linkbtn { padding: 0; border: 0; background: none; color: var(--burgundy); font: inherit; text-align: start; text-decoration: underline 1px var(--gold); text-underline-offset: 4px; cursor: pointer; }
+.ad-linkbtn:hover { text-decoration-color: currentColor; }
+
+/* the form: one row per fact of a case, English beside Arabic, ruled like the facts on a case page */
+.ad-form { margin-top: 28px; border-top: 2px solid var(--burgundy); }
+.ad-langs { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); background: var(--white); font: 600 13px/20px var(--head); color: var(--muted); }
+.ad-langs [lang="ar"] { font-family: "Alexandria", var(--head); direction: rtl; }
+.ad-group { padding-block: 18px 20px; border-bottom: 1px solid var(--line); }
+.ad-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin-bottom: 10px; font: 600 14px/22px var(--head); color: var(--ink); }
+.ad-label .hint { font: 400 12px/18px var(--text); }
+.ad-sub { margin: 14px 0 8px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.ad-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.admin :is(input[type="text"], select, textarea) { min-height: 44px; padding: 7px 12px; font-size: 16px; line-height: 28px; }
+.admin textarea { display: block; field-sizing: content; max-height: 320px; }      /* a field is as tall as its text */
+.admin :is(input, textarea)[lang="ar"] { font-family: "Noto Sans Arabic", var(--text); }
+.admin ::placeholder { color: var(--muted); opacity: 1; }
+.admin .err { margin-top: 6px; }
+.ad-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.ad-checks.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ad-check { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
+.ad-check input { flex: none; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; }
+.ad-slug { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.ad-slug input { max-width: 360px; }
+.ad-more { margin-top: 24px; }
+
+/* ---------- the site, drawn with what is in the form right now */
+.ad-preview { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; border-inline-start: 1px solid var(--line); background: var(--paper); }
+.ad-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); }
+.ad-seg { display: flex; gap: 18px; }
+.ad-seg button { padding: 8px 0 7px; border: 0; border-bottom: 3px solid var(--paper); background: none; color: var(--ink); font: 600 13px/20px var(--head); cursor: pointer; }
+.ad-seg button:hover { color: var(--burgundy); }
+.ad-seg button[aria-pressed="true"] { border-bottom-color: var(--gold); color: var(--burgundy); }
+.ad-seg button:disabled { color: var(--muted); cursor: default; }
+.ad-seg [lang="ar"] { font-family: "Alexandria", var(--head); }
+.ad-stage { position: relative; padding: 16px 0; overflow-x: hidden; }
+.ad-fit { margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.ad-fit iframe { display: block; border: 0; transform-origin: 0 0; }
+.ad-none { padding: 32px 24px; color: var(--muted); text-align: center; }
+.ad-selftest { position: fixed; inset: auto 16px 16px auto; z-index: 40; max-width: min(720px, 100% - 32px); max-height: 60vh; margin: 0; padding: 14px 16px; overflow: auto; border: 2px solid var(--burgundy); border-radius: var(--r); background: var(--white); color: var(--ink); font: 400 13px/20px ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+
+/* ---------- narrower screens: the site moves under the form, and the page scrolls as one */
+@media (max-width: 1239px) {
+  .admin { display: block; height: auto; }
+  .ad-bar { position: sticky; top: 0; z-index: 20; background: var(--white); }
+  .ad-main { grid-template-columns: 256px minmax(0, 1fr); align-items: start; }
+  .ad-list { position: sticky; top: 64px; grid-row: span 2; max-height: calc(100dvh - 64px); }
+  .ad-edit, .ad-stage { overflow: visible; }
+  .ad-edit { padding: 0 32px 40px; }
+  .ad-langs { top: 64px; }
+  .ad-preview { display: block; grid-column: 2; border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+
+/* ---------- phones: the list first, then one case at a time */
+@media (max-width: 860px) {
+  .ad-bar { flex-wrap: wrap; gap: 4px 12px; min-height: 56px; padding: 8px var(--gut); }
+  .ad-brand img { width: 72px; }
+  .ad-title { padding-inline-start: 0; border-inline-start: 0; font-size: 14px; }
+  .ad-site { display: none; }
+  .ad-status { flex: 1 1 100%; order: 9; margin: 0; text-align: start; }
+  .ad-bar .btn { min-height: 40px; margin-inline-start: auto; padding: 6px 12px; font-size: 13px; }
+  .ad-langs { top: 56px; }
+  .ad-note { padding-inline: var(--gut); }
+  .ad-main { display: block; }
+  .ad-list { position: static; max-height: none; border-inline-end: 0; }
+  .ad-row { padding-block: 12px; }
+  [data-pane="list"] :is(.ad-edit, .ad-preview), [data-pane="edit"] .ad-list { display: none; }
+  .ad-edit { padding: 0 var(--gut) 32px; }
+  .ad-inner { padding-top: 12px; }
+  .ad-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 8px; padding: 0; border: 0; background: none; color: var(--burgundy); font: 600 14px/20px var(--head); cursor: pointer; }
+  .ad-back .icon { width: 18px; height: 18px; }
+  .ad-head h1 { font-size: 24px; line-height: 32px; }
+  .ad-btn { min-height: 44px; }
+  .ad-langs { display: none; }
+  .ad-pair, .ad-checks, .ad-checks.three { grid-template-columns: minmax(0, 1fr); }
+  .ad-check { min-height: 44px; }
+  .ad-tools { padding-inline: var(--gut); }
+}

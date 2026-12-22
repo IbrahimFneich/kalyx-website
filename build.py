@@ -6,6 +6,8 @@
 
 All copy lives in content/en.json and content/ar.json, word for word from the client's two documents.
 Text in [square brackets] is a blank the client still has to fill; it is drawn as a marked slot.
+The cases can also be edited in the Our work admin (_site/admin/, see admin.py); its preview is filled from
+templates written here, by the same functions that write the pages.
 Standard library only. Preview: python3 -m http.server 8160 --bind 127.0.0.1 -d _site
 """
 import argparse
@@ -65,9 +67,24 @@ ARM = ("M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5
        "C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z")
 RISE_ON_LIGHT = ["#E3B23C", "#6B1E33", "#FBE9C6", "#AA5768"]      # top to bottom, from the guidelines
 
+# The texts of a case that exist in both languages, and the few pieces of markup the admin's preview also draws.
+# Each piece is written once, here, with @@name@@ marks that fill() replaces.
+CASE_TEXT = ("name", "areasText", "levelsText", "resultLine", "client", "challenge", "delivered", "result", "testimonial")
+QUOTED = r'^(["“«].*["”»])\s*-\s*(.*)$'                          # a testimonial: the quote, then who said it
+FIGURE = '<figure class="testimonial"><blockquote><p>@@quote@@</p></blockquote>@@caption@@</figure>'
+CAPTION = "<figcaption>@@who@@</figcaption>"
+FACT_ROW = "<div><dt>@@label@@</dt><dd>@@value@@</dd></div>"
+CLIENTS_LIST = '<dl class="facts">@@rows@@</dl>'
+SLOT = '<span class="slot" title="@@pending@@">@@text@@</span>'
+
 
 def e(text):
     return html.escape(str(text), quote=True)
+
+
+def fill(template, **values):
+    """Puts each value where the template has its @@name@@ mark. A mark with no value stays; values are not read again."""
+    return re.sub(r"@@(\w+)@@", lambda m: values.get(m.group(1), m.group(0)), template)
 
 
 def icon(name, cls=""):
@@ -96,10 +113,11 @@ def sentence_case(node):
 class Page:
     """One page being written: knows its language, its path and how to link from where it sits."""
 
-    def __init__(self, c, path, current):
+    def __init__(self, c, path, current, slots=None):
         self.c, self.path, self.current = c, path, current
         self.lang = c["lang"]
         self.up = "../" * path.count("/")
+        self.slots = slots or {}               # parts left as marks when a template for the admin is being written
 
     def u(self, target):                       # another page in the same language
         return self.up + target
@@ -111,9 +129,8 @@ class Page:
         return f"{self.up}../{'en' if self.lang == 'ar' else 'ar'}/{self.path}"
 
     def t(self, text):                         # copy as HTML, blanks drawn as slots
-        pending = e(self.c["ui"]["pending"])
-        return re.sub(r"\[[^\]]+\]", lambda m: f'<span class="slot" title="{pending}">{m.group(0)}</span>',
-                      html.escape(str(text), quote=False))
+        slot = fill(SLOT, pending=e(self.c["ui"]["pending"]))
+        return re.sub(r"\[[^\]]+\]", lambda m: fill(slot, text=m.group(0)), html.escape(str(text), quote=False))
 
     def group(self, area):                     # (number, name) of the service group an area belongs to
         number = int(area["group"])
@@ -204,36 +221,57 @@ def figures(p, items):
 
 
 def testimonial(p, text):
-    match = re.match(r'^(["“«].*["”»])\s*-\s*(.*)$', text)
+    match = re.match(QUOTED, text)
     quote, who = (match.group(1), match.group(2)) if match else (text, "")
-    caption = f"<figcaption>{p.t(who)}</figcaption>" if who else ""
-    return f'<figure class="testimonial"><blockquote><p>{p.t(quote)}</p></blockquote>{caption}</figure>'
+    return fill(FIGURE, quote=p.t(quote), caption=fill(CAPTION, who=p.t(who)) if who else "")
 
 
 def bullets(p, items, cls="ticks"):
     return f'<ul class="{cls}">{"".join(f"<li>{p.t(item)}</li>" for item in items)}</ul>'
 
 
-def pager(p, items, index, folder):
+def pager(p, folder, prev_item, next_item):
     """Previous and next neighbour, named by their own titles."""
-    prev_item, next_item = items[index - 1], items[(index + 1) % len(items)]
     return (f'<nav class="pager"><div class="wrap">'
             f'<a class="link prev" href="{p.u(folder + "/" + prev_item["slug"] + ".html")}">{icon("arrow", "back")}{p.t(prev_item["name"])}</a>'
             f'<a class="link next" href="{p.u(folder + "/" + next_item["slug"] + ".html")}">{p.t(next_item["name"])}{icon("arrow", "go")}</a>'
             f'</div></nav>')
 
 
+# ---------------------------------------------------------------- cases
+# Pages read c["shown"]: the cases that are not hidden, in their order, each with its number on the site.
+
+def case_card(p, case):
+    """A case on Home."""
+    return (f'<li><a class="case-card" href="{p.u("work/" + case["slug"] + ".html")}">'
+            f'<span class="eyebrow">{p.t(p.c["work"]["caseLabel"])} {case["number"]}</span><h3>{p.t(case["name"])}</h3>'
+            f'<p class="areas">{p.t(case["areasText"])}</p><p class="result">{p.t(case["resultLine"])}</p>{icon("arrow", "go")}</a></li>')
+
+
+def case_row(p, case):
+    """A case on Our work."""
+    w = p.c["work"]
+    return (f'<li data-areas="{" ".join(str(i) for i in case["areas"])}"><a class="case-row" href="{p.u("work/" + case["slug"] + ".html")}">'
+            f'<div class="c-name"><span class="eyebrow">{p.t(w["caseLabel"])} {case["number"]}</span><h2>{p.t(case["name"])}</h2></div>'
+            f'<div class="c-areas"><span class="label">{p.t(w["areasLabel"])}</span><p>{p.t(case["areasText"])}</p></div>'
+            f'<div class="c-levels"><span class="label">{p.t(w["levelsLabel"])}</span><p>{p.t(case["levelsText"])}</p></div>'
+            f'<div class="c-result"><span class="label">{p.t(w["resultLineLabel"])}</span><p>{p.t(case["resultLine"])}</p></div>'
+            f'{icon("arrow", "go")}</a></li>')
+
+
+def clients(p, groups):
+    """Our clients: the names by sector once there are any, until then the blank from the client's copy."""
+    if not groups:
+        return f'<p class="lead">{p.t(p.c["work"]["clients"]["value"])}</p>'
+    return fill(CLIENTS_LIST, rows="".join(fill(FACT_ROW, label=p.t(group["sector"]), value=p.t(group["names"])) for group in groups))
+
+
 # ---------------------------------------------------------------- pages
 
 def home(p):
     c, h, site = p.c, p.c["home"], p.c["site"]
-    cards = []
-    for case_id in h["work"]["selected"]:
-        case = c["cases"][int(case_id) - 1]
-        cards.append(
-            f'<li><a class="case-card" href="{p.u("work/" + case["slug"] + ".html")}">'
-            f'<span class="eyebrow">{p.t(c["work"]["caseLabel"])} {case["id"]}</span><h3>{p.t(case["name"])}</h3>'
-            f'<p class="areas">{p.t(case["areasText"])}</p><p class="result">{p.t(case["resultLine"])}</p>{icon("arrow", "go")}</a></li>')
+    by_id = {case["id"]: case for case in c["shown"]}
+    cards = p.slots.get("cards") or "".join(case_card(p, by_id[i]) for i in h["work"]["selected"] if i in by_id)
     reasons = "".join(f'<li><h3>{p.t(item["name"])}</h3><p>{p.t(item["text"])}</p></li>' for item in h["why"]["items"])
     body = f"""<section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><h1 class="display">{p.t(h['hero']['headline'])}</h1>
@@ -268,7 +306,7 @@ def home(p):
 </div></section>
 <section class="band"><div class="wrap">
 <div class="head"><h2 class="ruled">{p.t(h['work']['heading'])}</h2></div>
-<ul class="cards rail">{''.join(cards)}</ul>
+<ul class="cards rail">{cards}</ul>
 <a class="btn btn-ghost after" href="{p.u('work.html')}">{e(h['work']['button'])}</a>
 </div></section>
 <section class="band paper"><div class="wrap split">
@@ -351,7 +389,7 @@ def area_page(p, index):
 <div class="head"><h2 class="ruled">{p.t(area['howLabel'])}</h2></div>
 <ol class="levels">{how}</ol>{note}
 </div></section>
-{pager(p, c['areas'], index, 'services')}
+{pager(p, 'services', c['areas'][index - 1], c['areas'][(index + 1) % len(c['areas'])])}
 {cta(p, c['areaCta']['text'], [(c['areaCta']['button'], FORM)])}"""
     return area["name"] + c["site"]["titleSuffix"], area["short"], body
 
@@ -380,44 +418,39 @@ def work(p):
     chips = [f'<button type="button" class="chip" data-filter="" aria-pressed="true">{e(ui["all"])}</button>']
     chips += [f'<button type="button" class="chip" data-filter="{area["id"]}" aria-pressed="false">{p.t(area["name"])}</button>'
               for area in c["areas"]]
-    rows = []
-    for case in c["cases"]:
-        rows.append(
-            f'<li data-areas="{" ".join(str(i) for i in case["areas"])}"><a class="case-row" href="{p.u("work/" + case["slug"] + ".html")}">'
-            f'<div class="c-name"><span class="eyebrow">{p.t(w["caseLabel"])} {case["id"]}</span><h2>{p.t(case["name"])}</h2></div>'
-            f'<div class="c-areas"><span class="label">{p.t(w["areasLabel"])}</span><p>{p.t(case["areasText"])}</p></div>'
-            f'<div class="c-levels"><span class="label">{p.t(w["levelsLabel"])}</span><p>{p.t(case["levelsText"])}</p></div>'
-            f'<div class="c-result"><span class="label">{p.t(w["resultLineLabel"])}</span><p>{p.t(case["resultLine"])}</p></div>'
-            f'{icon("arrow", "go")}</a></li>')
+    rows = p.slots.get("rows") or "".join(case_row(p, case) for case in c["shown"])
+    names = p.slots.get("clients") or clients(p, w["clients"].get("groups"))
     body = f"""{page_head(p, c['site']['nav']['work'], [w['intro']])}
 <section class="band tight"><div class="wrap">
 <div class="filter" role="group" aria-label="{e(ui['filter'])}">{''.join(chips)}</div>
 <div class="case-head" aria-hidden="true"><span>{p.t(w['caseLabel'])}</span><span>{p.t(w['areasLabel'])}</span><span>{p.t(w['levelsLabel'])}</span><span>{p.t(w['resultLineLabel'])}</span></div>
-<ol class="case-list">{''.join(rows)}</ol>
+<ol class="case-list">{rows}</ol>
 <p class="empty" hidden>{e(ui['noCases'])}</p>
 </div></section>
 <section class="band paper"><div class="wrap split">
 <h2 class="ruled">{p.t(w['clients']['heading'])}</h2>
-<p class="lead">{p.t(w['clients']['value'])}</p>
+{names}
 </div></section>
 {cta(p, w['cta']['text'], [(w['cta']['button'], FORM)])}"""
     return w["title"], w["description"], body
 
 
-def case_page(p, index):
-    c = p.c
-    case, labels = c["cases"][index], c["caseLabels"]
+def case_page(p, case, prev_case, next_case):
+    c, labels = p.c, p.c["caseLabels"]
     rows = [(labels["client"], p.t(case["client"])), (labels["challenge"], p.t(case["challenge"])),
             (labels["delivered"], p.t(case["delivered"])), (labels["levels"], p.t(case["levelsText"])),
-            (labels["result"], f'<strong>{p.t(case["result"])}</strong>'),
-            (labels["testimonial"], testimonial(p, case["testimonial"]))]
-    facts = "".join(f"<div><dt>{p.t(label)}</dt><dd>{value}</dd></div>" for label, value in rows)
+            (labels["result"], f'<strong>{p.t(case["result"])}</strong>')]
+    facts = "".join(fill(FACT_ROW, label=p.t(label), value=value) for label, value in rows)
+    if "testimonialRow" in p.slots:
+        facts += p.slots["testimonialRow"]
+    elif case["testimonial"]:                  # a case may have none; then the row is left out
+        facts += fill(FACT_ROW, label=p.t(labels["testimonial"]), value=testimonial(p, case["testimonial"]))
     head = (f'<section class="page-head"><div class="wrap head-grid"><div class="head-copy">'
-            f'<p class="eyebrow">{p.t(c["work"]["caseLabel"])} {case["id"]}</p><h1 class="ruled">{p.t(case["name"])}</h1>'
+            f'<p class="eyebrow">{p.t(c["work"]["caseLabel"])} {case["number"]}</p><h1 class="ruled">{p.t(case["name"])}</h1>'
             f'<p class="lead">{p.t(case["areasText"])}</p></div></div></section>')
     body = f"""{head}
 <section class="band tight"><div class="wrap"><dl class="facts">{facts}</dl></div></section>
-{pager(p, c['cases'], index, 'work')}"""
+{pager(p, 'work', prev_case, next_case)}"""
     return case["name"] + c["site"]["titleSuffix"], case["challenge"], body
 
 
@@ -545,18 +578,119 @@ INDEX = """<!doctype html>
 """
 
 
+# ---------------------------------------------------------------- the Our work admin
+
+ADMIN_FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700"
+               "&family=Alexandria:wght@600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap")
+
+ADMIN = """<!doctype html>
+<html lang="en" dir="ltr" data-mode="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our work admin | Kalyx</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6B1E33">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="@@fonts@@">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body class="admin" data-pane="list">
+<header class="ad-bar">
+<a class="ad-brand" href="../index.html"><img src="../assets/wordmark.svg" alt="Kalyx" width="88" height="26"></a>
+<p class="ad-title">Our work admin</p>
+<p class="ad-status" id="status" role="status"></p>
+<a class="ad-site" href="../en/work.html" target="_blank" rel="noopener">Open the site</a>
+<button class="btn btn-small" type="button" id="save" hidden>Save changes</button>
+</header>
+<p class="ad-note" id="note"></p>
+<div class="ad-main">
+<nav class="ad-list" id="list" aria-label="Cases and lists"></nav>
+<main class="ad-edit" id="main" tabindex="-1"></main>
+<aside class="ad-preview" id="preview" aria-label="Preview of the site"></aside>
+</div>
+<noscript><p class="ad-note">The admin needs JavaScript.</p></noscript>
+<script type="application/json" id="kx-data">@@data@@</script>
+<script src="../assets/admin.js" defer></script>
+</body>
+</html>
+"""
+
+
+def admin_state(raw):
+    """What the admin edits, read from the two content files: the cases, the picks on Home and the client list."""
+    en, ar = raw["en"], raw["ar"]
+    cases = [{"id": a["id"], "slug": a["slug"], "hidden": bool(a.get("hidden")), "areas": a["areas"], "levels": a["levels"],
+              "en": {key: a[key] for key in CASE_TEXT}, "ar": {key: b[key] for key in CASE_TEXT}}
+             for a, b in zip(en["cases"], ar["cases"])]
+    groups = zip(en["work"]["clients"].get("groups", []), ar["work"]["clients"].get("groups", []))
+    return {"cases": cases, "selected": en["home"]["work"]["selected"],
+            "clients": [{"en": a, "ar": b} for a, b in groups]}
+
+
+def admin_templates(c):
+    """The three pages a case shows on, written by the same functions as the site, with marks where the cases go."""
+    slots = {"rows": "@@rows@@", "cards": "@@cards@@", "clients": "@@clients@@", "testimonialRow": "@@testimonialRow@@"}
+    mark = dict({key: f"@@{key}@@" for key in CASE_TEXT}, slug="@@slug@@", number="@@number@@", areas=["@@areas@@"])
+    before, after = {"slug": "@@prevSlug@@", "name": "@@prevName@@"}, {"slug": "@@nextSlug@@", "name": "@@nextName@@"}
+
+    def whole(path, current, render, title=None, description=None):
+        p = Page(c, path, current, slots)
+        made = render(p)
+        return shell(p, title or made[0], description or made[1], made[2])
+
+    top = Page(c, "work.html", "work")
+    return {
+        "casePage": whole("work/@@slug@@.html", "work", lambda p: case_page(p, mark, before, after), "@@title@@", "@@description@@"),
+        "workPage": whole("work.html", "work", work),
+        "homePage": whole("index.html", "home", home),
+        "row": case_row(top, mark),
+        "card": case_card(top, mark),
+        "testimonialRow": fill(FACT_ROW, label=top.t(c["caseLabels"]["testimonial"]), value="@@figure@@"),
+        "figure": FIGURE, "caption": CAPTION, "factRow": FACT_ROW, "clientsList": CLIENTS_LIST,
+        "clientsBlank": clients(top, None),
+        "slot": fill(SLOT, pending=e(c["ui"]["pending"])),
+        "titleSuffix": c["site"]["titleSuffix"],
+    }
+
+
+def admin_page(raw, content):
+    en, ar = raw["en"], raw["ar"]
+    shown = content["en"]
+    data = {
+        "state": admin_state(raw),
+        "fields": CASE_TEXT,
+        "areas": [{"id": a["id"], "en": a["name"], "ar": b["name"]} for a, b in zip(en["areas"], ar["areas"])],
+        "levels": [{"id": i, "en": a["name"], "ar": b["name"]} for i, (a, b) in enumerate(zip(en["levels"], ar["levels"]), 1)],
+        "labels": {"case": shown["work"]["caseLabel"], "areas": shown["work"]["areasLabel"], "levels": shown["work"]["levelsLabel"],
+                   "resultLine": shown["work"]["resultLineLabel"], "clients": shown["work"]["clients"]["heading"],
+                   "home": shown["home"]["work"]["heading"], **shown["caseLabels"]},
+        "quoted": QUOTED,
+        "icons": {"plus": icon("plus"), "back": icon("arrow", "back")},
+        "templates": {lang: admin_templates(content[lang]) for lang in ("en", "ar")},
+    }
+    return fill(ADMIN, fonts=ADMIN_FONTS, data=json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
+
+
 def build(base="/"):
-    content = {lang: json.loads((ROOT / "content" / f"{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "ar")}
-    content["en"] = sentence_case(content["en"])
+    raw = {lang: json.loads((ROOT / "content" / f"{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "ar")}
+    content = {"en": sentence_case(raw["en"]), "ar": dict(raw["ar"])}
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     blanks = {}
     for lang, c in content.items():
+        visible = [case for case in c["cases"] if not case.get("hidden")]
+        c["shown"] = [dict(case, number=number) for number, case in enumerate(visible, 1)]
         pages = [("index.html", "home", home), ("about.html", "about", about), ("services.html", "services", services),
                  ("how-we-work.html", "how", how), ("work.html", "work", work), ("contact.html", "contact", contact)]
         pages += [(f"services/{area['slug']}.html", "services", lambda p, i=i: area_page(p, i)) for i, area in enumerate(c["areas"])]
-        pages += [(f"work/{case['slug']}.html", "work", lambda p, i=i: case_page(p, i)) for i, case in enumerate(c["cases"])]
+        shown = c["shown"]
+        pages += [(f"work/{case['slug']}.html", "work",
+                   lambda p, i=i: case_page(p, shown[i], shown[i - 1], shown[(i + 1) % len(shown)])) for i, case in enumerate(shown)]
         for path, current, render in pages:
             page = Page(c, path, current)
             title, description, body = render(page)
@@ -565,6 +699,8 @@ def build(base="/"):
             target.write_text(shell(page, title, description, body), encoding="utf-8")
         blanks[lang] = sorted(set(re.findall(r"\[[^\]]+\]", json.dumps(c, ensure_ascii=False))))
         print(f"{lang}: {len(pages)} pages, {len(blanks[lang])} different blanks still open")
+    (OUT / "admin").mkdir()
+    (OUT / "admin" / "index.html").write_text(admin_page(raw, content), encoding="utf-8")
     (OUT / "404.html").write_text(not_found(content, base), encoding="utf-8")
     (OUT / "index.html").write_text(INDEX, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
