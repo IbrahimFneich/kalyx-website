@@ -1,7 +1,7 @@
 // Kalyx website: the Testing switch. Off, the site is as it is. On, anyone can pin a comment to a spot on a page.
 // Comments are shared by everyone: one Supabase table with no sign-in, whose rules are in comments.sql. Each comment
 // keeps the layout it was written in, Desktop or Phone. With the switch on, every section can also be shown in five
-// arrangements: 1 is the site as built, 2 to 5 are in layouts.css (4 and 5 are the bold ones), and a pick is shared by everyone (the "layouts"
+// arrangements: 1 is the site as built, 2 to 6 are in layouts.css (4 and 5 are the bold ones, 6 is the one that moves), and a pick is shared by everyone (the "layouts"
 // table, layouts.sql). When testing ends, take this file's <script> out of the page: all of it goes with it.
 (() => {
   if (window.top !== window.self) return;                        // never inside the admin's preview frame
@@ -12,7 +12,7 @@
   const PHONE = "(max-width: 860px)";                            // the site's one-column layout
   const LOOKS = API.replace(/comments$/, "layouts");              // the arrangement picked for each section
   const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-  const LAYOUTS = [1, 2, 3, 4, 5];                               // 1 is the site as built
+  const LAYOUTS = [1, 2, 3, 4, 5, 6];                            // 1 is the site as built
 
   const lang = document.documentElement.lang === "ar" ? "ar" : "en";
   const T = {
@@ -228,12 +228,31 @@
       item.open = false;
     }
   });
+  // Layout 6 moves. A section and its parts wait out of sight (data-move="wait") and are set in motion ("go") when
+  // each one scrolls into view. layouts.css says what waiting looks like, and only where motion is welcome.
+  const MOVERS = ".levels li, .pillar-row, .area, .reasons li, .figures li, .cards li, .values li, .duo > div, .who li, .signs li, "
+    + ".ticks li, .stages li, .faq details, .case-list li, .facts > div, .field, .details dl > div, .foot > *";
+  const watcher = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      watcher.unobserve(entry.target);
+      requestAnimationFrame(() => { if (entry.target.dataset.move) entry.target.dataset.move = "go"; });
+    }
+  });
+  const move = (section, yes) => {
+    if (!watcher || Boolean(section.moving) === yes) return;
+    section.moving = yes;
+    for (const node of [section.node, ...section.node.querySelectorAll(MOVERS)]) {
+      if (yes) { node.dataset.move = "wait"; watcher.observe(node); } else { watcher.unobserve(node); delete node.dataset.move; }
+    }
+  };
   const dress = () => {                                          // each section in its picked layout, with its switch; off, the site as built
     if (on && !looksCss.isConnected) document.head.append(looksCss);
     for (const section of sections) {
       const look = on ? picks[section.key] || 1 : 1;
       if (on) section.node.dataset.kind = section.kind; else delete section.node.dataset.kind;
       if (look > 1) section.node.dataset.look = look; else delete section.node.dataset.look;
+      move(section, look === 6);
       if (section.kind === "faq") {
         allOpen(section.node, look === 3);
         // layout 4 shows the open answer beside the questions, so one is always open to begin with

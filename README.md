@@ -33,7 +33,7 @@ For a site served from a sub-folder, pass it: `python3 build.py --base /kalyx-we
 | `admin.py` | Runs the Our work admin on this computer and saves what it edits into the content files |
 | `assets/admin.css`, `assets/admin.js` | The admin page itself, built into `_site/admin/` |
 | `assets/testing.js`, `assets/testing.css` | The Testing switch: comments pinned on the pages, and a layout switch on every section, while the site is being tested |
-| `assets/layouts.css` | Layouts 2 to 5 of every section, loaded only while Testing is on |
+| `assets/layouts.css` | Layouts 2 to 6 of every section, loaded only while Testing is on |
 | `comments.sql`, `layouts.sql` | The two tables the comments and the layout picks are kept in |
 | `PRODUCT.md`, `DESIGN.md` | What the site is for and the rules of its look |
 
@@ -72,7 +72,7 @@ There is no sign-in yet, so `admin.py` listens on `127.0.0.1` only and accepts a
 
 ## The Testing switch (while the site is being tested)
 
-Every page has a small Testing switch in the bottom corner. Off, the site is the normal site. On, anyone can pin a comment to a spot on a page, and every section can be shown in five layouts.
+Every page has a small Testing switch in the bottom corner. Off, the site is the normal site. On, anyone can pin a comment to a spot on a page, and every section can be shown in six layouts.
 
 - **Adding one.** Press Comment (or the C key), then click the spot. Write the comment, add a name if you like, press Post. A numbered pin stays on that spot.
 - **Desktop or Phone.** A comment keeps the layout it was written in: Desktop above 860 px wide, Phone at 860 px and narrower. A desktop comment has a round burgundy pin, a phone comment a tall gold one, and the list can show either kind alone.
@@ -82,13 +82,18 @@ Every page has a small Testing switch in the bottom corner. Off, the site is the
 
 The comments are shared: they are rows in one Supabase table (`comments.sql`), read and written from the page with a publishable key and no sign-in. The table's rules allow reading, adding, resolving and hiding, and nothing else; a deleted comment is hidden, not removed. Anyone with the site link can comment, so this is for a test address only.
 
-### Five layouts for every section
+### Six layouts for every section
 
-With Testing on, each section (and the footer) carries a small "Layout 1 · 2 · 3 · 4 · 5" switch on its top edge. Layout 1 is the site as built. Layouts 2 and 3 are other arrangements of the same content. Layouts 4 and 5 are the bold ones: oversized numerals and type, full blocks of burgundy, gold and the step colours (blush, rose, burgundy), uneven columns, rows that turn burgundy under the pointer, a row to swipe. All of them stay inside the brand rules (flat colour, no gradients or shadows, the two typefaces), and no layout hides copy.
+With Testing on, each section (and the footer) carries a small "Layout 1 to 6" switch on its top edge. Layout 1 is the site as built. Layouts 2 and 3 are other arrangements of the same content. Layouts 4 and 5 are the bold ones: oversized numerals and type, full blocks of burgundy, gold and the step colours (blush, rose, burgundy), uneven columns, rows that turn burgundy under the pointer, a row to swipe. Layout 6 is the one that moves (see below). All of them stay inside the brand rules (flat colour, no gradients or shadows, the two typefaces), and no layout hides copy.
 
 - **A pick is shared.** It is a row in the `layouts` table (`layouts.sql`), so what is picked on one device shows on every device that has Testing on. With Testing off the site always shows layout 1.
 - **One pick per section and page kind.** The two languages share it, the eight service area pages share theirs, and so do the case pages. The key is the page kind and the section's place on it, for example `home/3` or `area/1`.
-- **Where the layouts are.** `assets/layouts.css`, one block per kind of section (23 kinds, four layouts each; layouts 4 and 5 are in the second half of the file). `testing.js` names a section's kind by what it holds (`KINDS`) and sets `data-kind` and `data-look` on it; the stylesheet starts every rule from those two. Layout 3 of the questions opens every answer and layout 4 keeps one answer open beside the list; the script does both. Layout 4 of the seven stages piles the stage cards under the header while the page scrolls, on screens wider than 860 px and at least 760 px tall.
+- **Where the layouts are.** `assets/layouts.css`, one block per kind of section (23 kinds, five layouts each; layouts 4 and 5 are in the second part of the file, layout 6 in the last). `testing.js` names a section's kind by what it holds (`KINDS`) and sets `data-kind` and `data-look` on it; the stylesheet starts every rule from those two. Layout 3 of the questions opens every answer and layout 4 keeps one answer open beside the list; the script does both. Layout 4 of the seven stages piles the stage cards under the header while the page scrolls, on screens wider than 860 px and at least 760 px tall.
+- **Layout 6 moves.** Its idea is the firm's own picture, a calyx that opens: fields open from a seam, parts are set down from above like the arms of the mark, and the main sentences are lit as they are read.
+  - *Arriving.* `testing.js` marks a section and its parts `data-move="wait"` and sets `"go"` when each one scrolls into view (`MOVERS` lists the parts). `layouts.css` says what waiting looks like. A new part to animate needs its selector in `MOVERS` and a `wait` rule.
+  - *Following the scroll.* A sentence being lit, the track of the seven stages pulled sideways (wider than 860 px and at least 620 px tall), the field that widens, the name that comes forward, the mark that opens: these use scroll-driven animations inside `@supports`. A browser without them shows the finished state, and the stages become a row to swipe.
+  - *Under the pointer.* An area, a case, a value: a field wipes down over it and its words turn. Only on devices with a pointer.
+  - *Reduced motion.* Every `wait` rule and every animation is inside `prefers-reduced-motion: no-preference`. With reduced motion the arrangement is still and complete.
 - **A comment says which layout it was made on**, at the end of its "on:" line.
 - **To make a pick the real design**, move that layout's rules from `layouts.css` into `site.css` as the section's normal rules, then delete the block and the section's row.
 
