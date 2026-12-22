@@ -99,5 +99,9 @@ The form checks the seven fields and shows the client's own confirmation and err
 - **Home shows cases 1, 2 and 8** under "Selected work" (`home.work.selected` in the content files, editable in the admin).
 - **The case filter** on Our work is by service area. Case 8 ("most of the eight service areas") is listed under the six areas its deliverables name.
 - **The header is burgundy.** The guidelines do not fix its colour; the owner chose burgundy. It carries the reversed wordmark (`assets/wordmark-reversed.svg`), which is the supplied reversed logo without its tagline, and the gold button the guidelines give for a burgundy field.
+- **The footer repeats the menu.** The six links of the header, in the same words and order, asked for by the owner. The copy lists only the footer's blurb, its three contact lines and the copyright.
+- **WhatsApp.** The owner gave the number (+961 81 610 094; the documents still show the blank). It is the WhatsApp line of `contact.details` in both content files, and every WhatsApp link is drawn from that one line: the corner button on every page, the button under the Contact intro, the link in Contact details and the line in the footer. Put the blank back and all four disappear. `ANSWERED` in `check.py` tells the copy check which blanks have been answered.
+- **The rise is set down from the top.** The owner asked for the mark to build from the top arm down; each arm comes in from above.
+- **On a phone the rise sits beside the headline** (Home and How we work), not above it, asked for by the owner.
 - **No photographs.** None were supplied, so the site uses none.
 - **The site root** opens Arabic for a browser set to Arabic and English for every other.

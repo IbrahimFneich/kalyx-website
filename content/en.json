@@ -27,6 +27,7 @@
   "ui": {
     "skip": "Skip to content",
     "menu": "Menu",
+    "footerMenu": "Footer menu",
     "close": "Close",
     "all": "All",
     "filter": "Filter by service area",
@@ -954,7 +955,7 @@
       },
       {
         "label": "WhatsApp",
-        "value": "[WhatsApp number]"
+        "value": "+961 81 610 094"
       },
       {
         "label": "Email",

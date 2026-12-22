@@ -93,10 +93,10 @@ def icon(name, cls=""):
 
 
 def rise():
-    """The calyx rise: four arms stacked one inside the other. One per page at most."""
+    """The calyx rise: four arms stacked one inside the other, set down from the top arm. One per page at most."""
     step = 104
     arms = "".join(
-        f'<g transform="translate(0 {i * step})"><path class="arm" style="--n:{3 - i}" fill="{colour}" d="{ARM}"/></g>'
+        f'<g transform="translate(0 {i * step})"><path class="arm" style="--n:{i}" fill="{colour}" d="{ARM}"/></g>'
         for i, colour in reversed(list(enumerate(RISE_ON_LIGHT))))
     return (f'<svg class="rise" viewBox="1250.25 536.25 414.75 {243.75 + 3 * step}" aria-hidden="true" '
             f'focusable="false">{arms}</svg>')
@@ -139,18 +139,43 @@ class Page:
 
 # ---------------------------------------------------------------- shared pieces
 
-def header(p):
-    site, ui = p.c["site"], p.c["ui"]
+def menu(p):
+    """The menu's links, the same in the header and in the footer."""
     links = []
     for key, path in NAV:
         mark = ' aria-current="page"' if key == p.current and p.path == path else (' class="here"' if key == p.current else "")
-        links.append(f'<a href="{p.u(path)}"{mark}>{e(site["nav"][key])}</a>')
+        links.append(f'<a href="{p.u(path)}"{mark}>{e(p.c["site"]["nav"][key])}</a>')
+    return "".join(links)
+
+
+def whatsapp(c):
+    """The WhatsApp line of the contact details as (label, number as shown, chat address); None while it is a blank."""
+    item = c["contact"]["details"][DETAIL_ICONS.index("wa")]
+    digits = re.sub(r"\D", "", item["value"])
+    if "[" in item["value"] or not digits:
+        return None
+    return item["label"], item["value"], f"https://wa.me/{digits}"
+
+
+def wa_link(c, cls="", text="{number}"):
+    """A link that opens the WhatsApp chat in a new tab; empty while the number is a blank."""
+    wa = whatsapp(c)
+    if not wa:
+        return ""
+    label, number, address = wa
+    shown = text.format(icon=icon("wa"), label=e(label), number=f'<span dir="ltr">{e(number)}</span>')
+    attr = f' class="{cls}"' if cls else ""
+    return f'<a{attr} href="{address}" target="_blank" rel="noopener">{shown}</a>'
+
+
+def header(p):
+    site, ui = p.c["site"], p.c["ui"]
     other = "en" if p.lang == "ar" else "ar"
     return f"""<header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="{p.u('index.html')}"><img src="{p.a('wordmark-reversed.svg')}" alt="{e(site['name'])}" width="104" height="31"></a>
 <nav class="nav" id="nav" aria-label="{e(ui['menu'])}">
-{''.join(links)}
+{menu(p)}
 <a class="lang" href="{p.twin()}" lang="{other}" hreflang="{other}">{e(site['langSwitch'])}</a>
 </nav>
 <a class="btn btn-small header-cta" href="{p.u(FORM)}">{e(site['cta'])}</a>
@@ -161,15 +186,18 @@ def header(p):
 
 def footer(p):
     site = p.c["site"]
-    details = "".join(f"<li>{icon(name)}<span>{p.t(value)}</span></li>"
-                      for name, value in zip(["phone", "mail", "pin"], site["footerDetails"]))
+    details = [f"<li>{icon(name)}<span>{p.t(value)}</span></li>"
+               for name, value in zip(["phone", "mail", "pin"], site["footerDetails"])]
+    if whatsapp(p.c):
+        details.insert(1, f"<li>{icon('wa')}{wa_link(p.c)}</li>")
     copyright_line = site["copyright"].replace("[year]", YEAR).replace("[السنة]", YEAR)
     other = "en" if p.lang == "ar" else "ar"
     return f"""<footer class="site-footer">
 <div class="wrap foot">
 <div class="foot-brand"><img src="{p.a('logo-reversed.svg')}" alt="" width="240" height="86">
 <p>{p.t(site['footerBlurb'])}</p></div>
-<ul class="foot-details">{details}</ul>
+<nav class="foot-nav" aria-label="{e(p.c['ui']['footerMenu'])}">{menu(p)}</nav>
+<ul class="foot-details">{''.join(details)}</ul>
 <a class="lang" href="{p.twin()}" lang="{other}" hreflang="{other}">{e(site['langSwitch'])}</a>
 <p class="copyright">{p.t(copyright_line)}</p>
 </div>
@@ -478,9 +506,11 @@ def contact(p):
         field("level", f'<select id="f-level" name="level">{options(lv["name"] for lv in c["levels"])}</select>', False),
         field("needs", '<textarea id="f-needs" name="needs" rows="5" required aria-describedby="e-needs"></textarea>', True, errors["needs"]),
     ])
-    details = "".join(f'<div>{icon(name)}<dt>{p.t(item["label"])}</dt><dd>{p.t(item["value"])}</dd></div>'
+    details = "".join(f'<div>{icon(name)}<dt>{p.t(item["label"])}</dt>'
+                      f'<dd>{(wa_link(c) if name == "wa" else "") or p.t(item["value"])}</dd></div>'
                       for name, item in zip(DETAIL_ICONS, k["details"]))
-    response = f'<p class="fact">{p.t(k["response"])}</p>'
+    chat = wa_link(c, "btn btn-ghost", "{icon}{label}")
+    response = f'<p class="fact">{p.t(k["response"])}</p>' + (f'<div class="actions">{chat}</div>' if chat else "")
     body = f"""{page_head(p, c['site']['nav']['contact'], [k['intro']], more=response)}
 <section class="band paper tight" id="request"><div class="wrap contact-grid">
 <form class="request" novalidate data-endpoint="{e(c['site']['formEndpoint'])}" data-sending="{e(ui['sending'])}">
@@ -531,6 +561,7 @@ def shell(p, title, description, body):
 {body}
 </main>
 {footer(p)}
+{wa_link(p.c, "wa-float", "{icon}<span>{label}</span>")}
 <script src="{p.a('site.js')}" defer></script>
 <script src="{p.a('testing.js')}" defer></script>
 </body>

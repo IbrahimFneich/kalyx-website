@@ -142,7 +142,7 @@ components:
 
 Kalyx is the structure around the client's success, so the site is a firm white grid set in burgundy type: calm, solid, precise, never loud. The page is a brand-book page. Paper and white grounds alternate band by band, hairlines divide content instead of boxes, and the one burgundy closing field holds the request. There are no photographs, no stock, and no decoration that the brand guidelines do not supply.
 
-The only drawn shapes come from the logo's Y. The calyx rise is four stacked arms that rise into place once on load. The gold rule is a 32 x 4 px bar above a headline or a key figure. Every count the firm names (3 levels, 8 areas, 7 stages) is set as a large burgundy numeral. The brand's own line icons are the only pictograms. Missing client data shows as a marked light-gold slot, never as invented content.
+The only drawn shapes come from the logo's Y. The calyx rise is four stacked arms that are set down into place once on load, the top arm first. The gold rule is a 32 x 4 px bar above a headline or a key figure. Every count the firm names (3 levels, 8 areas, 7 stages) is set as a large burgundy numeral. The brand's own line icons are the only pictograms. Missing client data shows as a marked light-gold slot, never as invented content.
 
 Arabic and English are equals. The Arabic pages are a full right-to-left mirror with their own typefaces and roomier leading. Arrows flip to follow the reading direction.
 
@@ -223,7 +223,7 @@ The grid speaks in 12ths. A split puts a section headline in 4 columns beside 8 
 
 Responsive behaviour:
 - **Under 1080 px:** the menu folds behind a button. Without scripts it wraps under the bar.
-- **Under 860 px:** splits stack. The rise and the area badge move above the headline.
+- **Under 860 px:** splits stack. The rise sits beside the headline, at the end of its line, with the text under both; the area badge moves above the headline.
 - **Under 720 px:** long sets (areas, reasons, case cards) become a horizontal swipe rail with snap, so the page stays short. Buttons in an action row stretch.
 
 The header is a sticky burgundy bar, 78 px tall (66 px folded), with the reversed wordmark (white letters, gold Y) and a rose hairline under it. The wordmark keeps clear space equal to the height of the x.
@@ -277,7 +277,7 @@ A burgundy Montserrat 600 label with a 2 px gold underline offset 7 px and a tra
 Montserrat 600 14/20 in white on the burgundy header, with a 3 px bottom bar that is clear at rest. A link turns gold on hover, and the current page carries a gold bar. The language switch is in gold Alexandria. A gold small button ("Request a consultation") stays in the bar at every width. Under 1080 px the links fold into a full-width burgundy panel of 16/24 rows divided by rose hairlines.
 
 ### Signature: The Calyx Rise
-Four Y-arms from the logo stacked one inside the other, coloured top to bottom gold, burgundy, light gold, rose. On load each arm rises 130 px into place, staggered by 0.14 s, with the brand ease. Reduced motion shows it static. On Home it is about 330 px wide at the hero's end, and on a phone it moves above the headline.
+Four Y-arms from the logo stacked one inside the other, coloured top to bottom gold, burgundy, light gold, rose. On load each arm comes down 130 px into place from above, the top arm first, staggered by 0.14 s, with the brand ease. Reduced motion shows it static. On Home it is about 330 px wide at the hero's end, and on a phone it sits beside the headline (22% of the screen width, 68 to 132 px), where the headline steps down to 9% of the width so its two lines still fit.
 
 ### Signature: Numbered rows
 Levels, stages and areas share one shape: a large burgundy numeral, a heading and a short text, opened by a 2 px burgundy rule and divided by line hairlines. Levels add a 32 px line icon. Area page heads carry a giant numeral badge with the area's 48 px icon.

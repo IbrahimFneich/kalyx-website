@@ -238,7 +238,7 @@
       },
       {
         "name": "rise",
-        "value": "arm-in 0.9s, from translateY(130px), stagger 0.14s + 0.12s",
+        "value": "arm-in 0.9s, from translateY(-130px), top arm first, stagger 0.14s + 0.12s",
         "purpose": "The calyx rise arms on load; off under reduced motion."
       }
     ],
@@ -330,9 +330,9 @@
     {
       "name": "Calyx Rise",
       "kind": "custom",
-      "description": "Four logo Y-arms stacked, rising into place once; one per page at most.",
-      "html": "<svg class=\"ds-rise\" viewBox=\"1250.25 536.25 414.75 555.75\" aria-hidden=\"true\"><g transform=\"translate(0 312)\"><path class=\"ds-arm\" style=\"--n:0\" fill=\"#AA5768\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 208)\"><path class=\"ds-arm\" style=\"--n:1\" fill=\"#FBE9C6\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 104)\"><path class=\"ds-arm\" style=\"--n:2\" fill=\"#6B1E33\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g><path class=\"ds-arm\" style=\"--n:3\" fill=\"#E3B23C\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g></svg>",
-      "css": ".ds-rise { display: block; width: 200px; height: auto; overflow: visible; } @media (prefers-reduced-motion: no-preference) { .ds-arm { animation: ds-arm-in .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--n) * .14s + .12s); } } @keyframes ds-arm-in { from { transform: translateY(130px); opacity: 0; } }"
+      "description": "Four logo Y-arms stacked, set down into place once from the top arm; one per page at most.",
+      "html": "<svg class=\"ds-rise\" viewBox=\"1250.25 536.25 414.75 555.75\" aria-hidden=\"true\"><g transform=\"translate(0 312)\"><path class=\"ds-arm\" style=\"--n:3\" fill=\"#AA5768\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 208)\"><path class=\"ds-arm\" style=\"--n:2\" fill=\"#FBE9C6\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 104)\"><path class=\"ds-arm\" style=\"--n:1\" fill=\"#6B1E33\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g><path class=\"ds-arm\" style=\"--n:0\" fill=\"#E3B23C\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g></svg>",
+      "css": ".ds-rise { display: block; width: 200px; height: auto; overflow: visible; } @media (prefers-reduced-motion: no-preference) { .ds-arm { animation: ds-arm-in .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--n) * .14s + .12s); } } @keyframes ds-arm-in { from { transform: translateY(-130px); opacity: 0; } }"
     }
   ],
   "narrative": {
