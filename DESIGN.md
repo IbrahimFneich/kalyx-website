@@ -159,7 +159,7 @@ Arabic and English are equals. The Arabic pages are a full right-to-left mirror 
 A fixed brand palette: burgundy first, gold as the accent, and about 60% white or paper, 30% burgundy and under 10% gold on any page.
 
 ### Primary
-- **Kalyx Burgundy** (burgundy): headlines, numerals, icons, primary buttons, the 2 px top rules of lists, full-bleed bands, the closing call to action and the footer. Also the keyboard focus outline, text selection and form caret on light grounds.
+- **Kalyx Burgundy** (burgundy): headlines, numerals, icons, primary buttons, the 2 px top rules of lists, the header, full-bleed bands, the closing call to action and the footer. Also the keyboard focus outline, text selection and form caret on light grounds.
 
 ### Secondary
 - **Calyx Gold** (gold): the 32 x 4 px rule, the top arm of the rise, the main button on a burgundy field, and text or links set on burgundy. Elsewhere it appears only as non-text marks: link underlines, the nav current-page bar, list-tick bars, the pillar II bar, and the focus outline and selection on burgundy.
@@ -172,11 +172,11 @@ A fixed brand palette: burgundy first, gold as the accent, and about 60% white o
 The brand also fixes light rose (#D99AA8) and blush (#F8E1E5). The build declares them but does not use them. If they are ever used, light rose never carries text, and no surface turns pink.
 
 ### Neutral
-- **White** (white): the default page ground, the header, cards, inputs and the request form.
+- **White** (white): the default page ground, cards, inputs and the request form. On burgundy: the reversed wordmark and the header links.
 - **Paper** (paper): alternating bands. Paper and white alternate band by band down a page.
-- **Ink** (ink): body text, nav links at rest, and the primary button's hover fill.
+- **Ink** (ink): body text, and the primary button's hover fill.
 - **Muted Ink** (muted): secondary text, hints, case-card area lists, privacy notes, and input borders at rest.
-- **Line** (line): every hairline divider, card border and header rule.
+- **Line** (line): every hairline divider and card border. On burgundy (under the header, above the footer) the hairline is rose.
 
 ### Named Rules
 **The Fixed Shades Rule.** Only the twelve brand colours exist. No tints made with transparency, no new shades, no gradients.
@@ -226,7 +226,7 @@ Responsive behaviour:
 - **Under 860 px:** splits stack. The rise and the area badge move above the headline.
 - **Under 720 px:** long sets (areas, reasons, case cards) become a horizontal swipe rail with snap, so the page stays short. Buttons in an action row stretch.
 
-The header is sticky and 78 px tall (66 px folded). The wordmark keeps clear space equal to the height of the x.
+The header is a sticky burgundy bar, 78 px tall (66 px folded), with the reversed wordmark (white letters, gold Y) and a rose hairline under it. The wordmark keeps clear space equal to the height of the x.
 
 ### Named Rules
 **The One Rise Rule.** At most one calyx rise per page. It appears on Home and How we work.
@@ -274,7 +274,7 @@ A burgundy Montserrat 600 label with a 2 px gold underline offset 7 px and a tra
 - **Error:** a burgundy border with a 1 px inset ring, plus an error message in burgundy 600 13/20 text below. Colour is never the only signal.
 
 ### Navigation
-Montserrat 600 14/20 in ink, with a 3 px bottom bar that is white at rest. The current page turns burgundy with a gold bar. The language switch is in burgundy Alexandria. A burgundy small button ("Request a consultation") stays in the bar at every width. Under 1080 px the links fold into a full-width white panel of 16/24 rows divided by hairlines.
+Montserrat 600 14/20 in white on the burgundy header, with a 3 px bottom bar that is clear at rest. A link turns gold on hover, and the current page carries a gold bar. The language switch is in gold Alexandria. A gold small button ("Request a consultation") stays in the bar at every width. Under 1080 px the links fold into a full-width burgundy panel of 16/24 rows divided by rose hairlines.
 
 ### Signature: The Calyx Rise
 Four Y-arms from the logo stacked one inside the other, coloured top to bottom gold, burgundy, light gold, rose. On load each arm rises 130 px into place, staggered by 0.14 s, with the brand ease. Reduced motion shows it static. On Home it is about 330 px wide at the hero's end, and on a phone it moves above the headline.

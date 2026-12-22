@@ -148,7 +148,7 @@ def header(p):
     other = "en" if p.lang == "ar" else "ar"
     return f"""<header class="site-header">
 <div class="wrap bar">
-<a class="brand" href="{p.u('index.html')}"><img src="{p.a('wordmark.svg')}" alt="{e(site['name'])}" width="104" height="31"></a>
+<a class="brand" href="{p.u('index.html')}"><img src="{p.a('wordmark-reversed.svg')}" alt="{e(site['name'])}" width="104" height="31"></a>
 <nav class="nav" id="nav" aria-label="{e(ui['menu'])}">
 {''.join(links)}
 <a class="lang" href="{p.twin()}" lang="{other}" hreflang="{other}">{e(site['langSwitch'])}</a>
@@ -559,7 +559,7 @@ def not_found(content, base):
 <link rel="stylesheet" href="{base}assets/site.css">
 </head>
 <body class="lost">
-<header class="site-header"><div class="wrap bar"><a class="brand" href="{base}"><img src="{base}assets/wordmark.svg" alt="{e(content['en']['site']['name'])}" width="104" height="31"></a></div></header>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="{base}"><img src="{base}assets/wordmark-reversed.svg" alt="{e(content['en']['site']['name'])}" width="104" height="31"></a></div></header>
 <main id="main"><div class="wrap">{''.join(blocks)}</div></main>
 </body>
 </html>

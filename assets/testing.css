@@ -38,7 +38,7 @@ html.kt-armed .kt button, html.kt-armed .kt button * { cursor: pointer !importan
 .kt .kt-pin[data-resolved] { border: 1.5px solid var(--muted); background: var(--white); color: var(--muted); box-shadow: none; }
 .kt .kt-pin svg { width: 14px; height: 14px; stroke-width: 2.25; }
 .kt .kt-pin.draft { z-index: 46; pointer-events: none; }
-.kt-outline { position: absolute; z-index: 14; pointer-events: none; outline: 2px solid var(--burgundy); outline-offset: 2px; border-radius: 2px; background: rgb(107 30 51 / .05); }
+.kt-outline { position: absolute; z-index: 14; pointer-events: none; outline: 2px solid var(--burgundy); outline-offset: 2px; border-radius: 2px; background: rgb(107 30 51 / .05); box-shadow: 0 0 0 2px var(--white); }   /* the white ring shows on burgundy, the burgundy one on white */
 
 /* ---------- the card beside a pin: one comment with its replies, or the box to write a new one */
 .kt-card { position: absolute; z-index: 70; width: 344px; max-width: calc(100vw - 24px); padding: 14px 16px 12px; border: 1px solid var(--line); border-top: 2px solid var(--burgundy); border-radius: var(--r); background: var(--white); box-shadow: 0 18px 44px -14px rgb(35 27 30 / .36), 0 2px 6px rgb(35 27 30 / .1); }
