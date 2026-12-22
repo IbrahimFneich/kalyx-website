@@ -32,6 +32,8 @@ For a site served from a sub-folder, pass it: `python3 build.py --base /kalyx-we
 | `check.py` | Checks the built site, and the copy against the client's documents |
 | `admin.py` | Runs the Our work admin on this computer and saves what it edits into the content files |
 | `assets/admin.css`, `assets/admin.js` | The admin page itself, built into `_site/admin/` |
+| `assets/testing.js`, `assets/testing.css` | The Testing switch: comments pinned on the pages while the site is being tested |
+| `comments.sql` | The table those comments are kept in |
 | `PRODUCT.md`, `DESIGN.md` | What the site is for and the rules of its look |
 
 ## Blanks the client still has to fill
@@ -66,6 +68,20 @@ python3 admin.py --check       # tries the save rules on a throwaway copy of the
 - **A case's address** (`/work/name.html`) is made from its English name when it is added and cannot change after the first save.
 
 There is no sign-in yet, so `admin.py` listens on `127.0.0.1` only and accepts a save only from the page it served itself. The admin page is also part of the built site (`/admin/`, kept out of search engines). On a plain web server such as GitHub Pages nothing can be saved: a change stays in that browser as a draft and no visitor sees it. Publishing from the live page needs the sign-in that is not built yet; until then, save on this computer and push.
+
+## The Testing switch (while the site is being tested)
+
+Every page has a small Testing switch in the bottom corner. Off, the site is the normal site. On, anyone can pin a comment to a spot on a page.
+
+- **Adding one.** Press Comment (or the C key), then click the spot. Write the comment, add a name if you like, press Post. A numbered pin stays on that spot.
+- **Desktop or Phone.** A comment keeps the layout it was written in: Desktop above 860 px wide, Phone at 860 px and narrower. A desktop comment has a round burgundy pin, a phone comment a tall gold one, and the list can show either kind alone.
+- **The list.** Comments opens every comment of this page or of all pages. Choosing one on another page goes there and opens it.
+- **Replies, resolve, delete.** A comment can be replied to and resolved by anyone. Delete shows only in the browser that wrote the comment.
+- **Copy all** puts every comment on the clipboard as plain text, with its page, layout and the element it sits on.
+
+The comments are shared: they are rows in one Supabase table (`comments.sql`), read and written from the page with a publishable key and no sign-in. The table's rules allow reading, adding, resolving and hiding, and nothing else; a deleted comment is hidden, not removed. Anyone with the site link can comment, so this is for a test address only.
+
+To end testing, take the `testing.js` line out of `shell()` in `build.py`. The switch, the pins and the list go with it.
 
 ## The request form
 

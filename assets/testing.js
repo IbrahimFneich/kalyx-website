@@ -1,0 +1,516 @@
+// Kalyx website: the Testing switch. Off, the site is as it is. On, anyone can pin a comment to a spot on a page.
+// Comments are shared by everyone: one Supabase table with no sign-in, whose rules are in comments.sql. Each comment
+// keeps the layout it was written in, Desktop or Phone. When testing ends, take this file's <script> out of
+// shell() in build.py: the switch, the pins and the list all go with it.
+(() => {
+  if (window.top !== window.self) return;                        // never inside the admin's preview frame
+  const script = document.currentScript;
+  const ROOT = new URL("../", script.src);                       // the site's top folder, whatever address it is served under
+  const API = "https://rglftsypffoezwljvohg.supabase.co/rest/v1/comments";
+  const KEY = "sb_publishable_urnlOdfvHOPYAYqvidsOaQ_XgWKMVuH";  // publishable on purpose: the table's rules do the guarding
+  const PHONE = "(max-width: 860px)";                            // the site's one-column layout
+  const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
+  const lang = document.documentElement.lang === "ar" ? "ar" : "en";
+  const T = {
+    en: {
+      testing: "Testing", add: "Comment", cancel: "Cancel", comments: "Comments", pin: "Comment",
+      hint: "Click the spot you want to comment on", hintTouch: "Tap the spot you want to comment on",
+      name: "Your name (optional)", write: "Write a comment", post: "Post", writeReply: "Write a reply", reply: "Reply",
+      resolve: "Resolve", reopen: "Reopen", resolved: "Resolved", del: "Delete", delAsk: "Delete this comment?",
+      yes: "Yes, delete", no: "Keep it", close: "Close", desktop: "Desktop", phone: "Phone", px: "px",
+      thisPage: "This page", allPages: "All pages", all: "All", showResolved: "Show resolved", replies: "Replies",
+      empty: "No comments here yet. Press Comment, then click the spot you mean.",
+      copy: "Copy all", copied: "Copied", refresh: "Refresh", someone: "Visitor",
+      loadErr: "The comments could not be loaded. Check the connection, then press Refresh.",
+      saveErr: "This was not saved. Check the connection and try again.",
+      lost: "Its spot is not on screen at this width.",
+    },
+    ar: {
+      testing: "اختبار", add: "تعليق", cancel: "إلغاء", comments: "التعليقات", pin: "تعليق",
+      hint: "انقر على الموضع الذي تريد التعليق عليه", hintTouch: "اضغط على الموضع الذي تريد التعليق عليه",
+      name: "اسمك (اختياري)", write: "اكتب تعليقًا", post: "نشر", writeReply: "اكتب ردًّا", reply: "ردّ",
+      resolve: "تمّ الحل", reopen: "إعادة فتح", resolved: "تمّ حلّه", del: "حذف", delAsk: "حذف هذا التعليق؟",
+      yes: "نعم، احذف", no: "إبقاء", close: "إغلاق", desktop: "حاسوب", phone: "هاتف", px: "بكسل",
+      thisPage: "هذه الصفحة", allPages: "كل الصفحات", all: "الكل", showResolved: "إظهار ما تمّ حلّه", replies: "الردود",
+      empty: "لا توجد تعليقات هنا بعد. اضغط «تعليق» ثم انقر على الموضع المقصود.",
+      copy: "نسخ الكل", copied: "تمّ النسخ", refresh: "تحديث", someone: "زائر",
+      loadErr: "تعذّر تحميل التعليقات. تحقّق من الاتصال ثم اضغط «تحديث».",
+      saveErr: "لم يُحفظ. تحقّق من الاتصال وحاول مجددًا.",
+      lost: "موضعه غير ظاهر على هذا العرض.",
+    },
+  }[lang];
+
+  const ICONS = {
+    desktop: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+    phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+    comment: '<path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12Z"/><path d="M12.5 9v6M9.5 12h6"/>',
+    list: '<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  };
+
+  // ---- small tools. Text from the table only ever goes in as text, never as markup: anyone can write to it.
+  const el = (tag, attrs = {}, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (value === false || value == null) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : value);
+    }
+    node.append(...kids.flat().filter((kid) => kid != null && kid !== false));
+    return node;
+  };
+  const icon = (name) => {
+    const holder = document.createElement("template");
+    holder.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${Object.hasOwn(ICONS, name) ? ICONS[name] : ""}</svg>`;   // only the drawings above
+    return holder.content.firstChild;
+  };
+  const kept = (key, value) => {                                 // the browser's own store; private windows may refuse it
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch { /* the switch still works for this page */ }
+    return null;
+  };
+  const between = (value, low, high) => Math.min(high, Math.max(low, value));
+  const device = () => (matchMedia(PHONE).matches ? "phone" : "desktop");
+  const when = (stamp) => new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "en-GB",
+    { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(stamp));
+  const layout = (item) => `${T[item.device]} · ${item.vw} ${T.px}`;
+
+  const page = (() => {                                          // "en/work.html": the page's place under the top folder
+    const path = location.pathname.slice(ROOT.pathname.length);
+    return !path || path.endsWith("/") ? `${path}index.html` : path;
+  })();
+
+  const send = async (method, query, body, prefer) => {
+    const response = await fetch(API + query, {
+      method,
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", ...(prefer && { Prefer: prefer }) },
+      body: body && JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    return response.status === 204 ? null : response.json();
+  };
+
+  // ---- where a comment sits: the element it was put on, and how far across and down that element
+  const pathTo = (node) => {
+    const parts = [];
+    for (let at = node; at && at !== document.body && at !== document.documentElement; at = at.parentElement) {
+      if (at.id && document.querySelectorAll(`#${CSS.escape(at.id)}`).length === 1) return [`#${CSS.escape(at.id)}`, ...parts].join(" > ");
+      const twins = [...at.parentElement.children].filter((child) => child.localName === at.localName);
+      parts.unshift(twins.length > 1 ? `${at.localName}:nth-of-type(${twins.indexOf(at) + 1})` : at.localName);
+    }
+    return ["body", ...parts].join(" > ");
+  };
+  const describe = (node) => {
+    const words = (node.getAttribute("aria-label") || node.getAttribute("alt") || node.innerText || node.textContent || "").replace(/\s+/g, " ").trim();
+    return `${node.localName}${words ? ` "${words.slice(0, 80)}"` : ""}`;
+  };
+  const find = (selector) => {                                   // null when the element is gone or not drawn at this width
+    try {
+      const node = document.querySelector(selector);
+      return node && node.getClientRects().length ? node : null;
+    } catch { return null; }
+  };
+
+  // ---- state
+  let on = kept("kalyx-testing") === "1";
+  let rows = [];                                                 // every row, hidden ones too: they keep the numbers steady
+  let failed = false;                                            // the last load did not work
+  let armed = false;                                             // the next click on the page places a comment
+  let open = null;                                               // { id } of a comment, or { draft } being written
+  let panel = false, scope = "page", kind = "all", showResolved = false;
+  const mine = new Set((() => { try { return JSON.parse(kept("kalyx-testing-mine")) || []; } catch { return []; } })());   // comments written in this browser
+
+  const threads = () => rows.filter((row) => !row.parent_id)
+    .map((row, index) => ({ ...row, number: index + 1, replies: rows.filter((reply) => reply.parent_id === row.id && !reply.hidden) }))
+    .filter((row) => !row.hidden);
+  const shown = (list) => list.filter((item) => (kind === "all" || item.device === kind) && (showResolved || !item.resolved));
+  const current = () => (open && open.id ? threads().find((item) => item.id === open.id) : null);
+
+  // ---- the parts on the page
+  const layer = el("div", { class: "kt-layer" });
+  const outline = el("div", { class: "kt-outline", hidden: true });
+  const draftPin = el("span", { class: "kt-pin draft", hidden: true }, icon("comment"));
+  const card = el("div", { class: "kt-card", role: "dialog", tabindex: "-1", hidden: true });
+  const side = el("aside", { class: "kt-panel", "aria-label": T.comments, hidden: true });
+  const hint = el("p", { class: "kt-hint", role: "status", hidden: true });
+  const switcher = el("button", { type: "button", role: "switch", onclick: () => turn(!on) },
+    el("span", { class: "kt-track" }, el("span", { class: "kt-thumb" })), el("span", { text: T.testing }));
+  const adder = el("button", { type: "button", onclick: () => arm(!armed) }, icon("comment"), el("span"));
+  const counter = el("span", { class: "kt-count" });
+  const lister = el("button", { type: "button", onclick: () => { panel = !panel; draw(); } }, icon("list"), el("span", { text: T.comments }), counter);
+  const bar = el("div", { class: "kt-bar" }, switcher, adder, lister);
+  const root = el("div", { class: "kt" }, layer, outline, bar, hint, card, side);
+  layer.append(draftPin);
+  const pins = new Map();
+
+  const where = (item, base) => {                                // the comment's spot, measured from the layer's corner
+    const node = find(item.selector);
+    if (!node) return null;
+    const box = node.getBoundingClientRect();
+    return { x: box.left + item.fx * box.width - base.left, y: box.top + item.fy * box.height - base.top, high: Boolean(node.closest(".site-header")) };
+  };
+  const place = () => {
+    const base = layer.getBoundingClientRect();
+    const spots = [...pins.values(), draftPin].map((pin) => [pin, pin.item ? where(pin.item, base) : null]);
+    for (const [pin, spot] of spots) {                           // measure everything first, then move everything
+      pin.hidden = !spot;
+      if (!spot) continue;
+      pin.style.left = `${spot.x}px`;
+      pin.style.top = `${spot.y}px`;
+      pin.classList.toggle("high", spot.high);
+    }
+  };
+  const placeCard = () => {                                      // beside its pin; a sheet on a phone or when the spot is gone
+    if (card.hidden) return;
+    const item = open.draft || current();
+    const base = layer.getBoundingClientRect();
+    const spot = item && where(item, base);
+    const loose = !spot || spot.high || device() === "phone";
+    card.classList.toggle("loose", loose);
+    card.style.left = card.style.top = "";
+    if (loose) return;
+    const wide = document.documentElement.clientWidth;
+    let left = spot.x + 40;
+    if (left + card.offsetWidth > wide - base.left - 12) left = spot.x - card.offsetWidth - 14;
+    card.style.left = `${Math.max(12 - base.left, left)}px`;
+    card.style.top = `${Math.max(8, spot.y - 44)}px`;
+  };
+  const reveal = (item) => {                                     // bring a comment's spot to where it and its card can be seen
+    const spot = where(item, { left: 0, top: 0 });
+    if (!spot || spot.high) return;
+    const room = device() === "phone" ? innerHeight * 0.3 : innerHeight - card.offsetHeight - 24;
+    if (spot.y < 124 || spot.y - 44 > room) scrollBy({ top: spot.y - Math.max(124, innerHeight * 0.3) });
+  };
+
+  // ---- drawing
+  const drawBar = () => {
+    root.classList.toggle("on", on);
+    switcher.setAttribute("aria-checked", String(on));
+    adder.hidden = lister.hidden = !on;
+    adder.setAttribute("aria-pressed", String(armed));
+    adder.lastChild.textContent = armed ? T.cancel : T.add;
+    lister.setAttribute("aria-expanded", String(panel));
+    counter.textContent = failed ? "!" : String(threads().filter((item) => item.page === page && !item.resolved).length);
+    hint.hidden = !armed;
+    hint.textContent = matchMedia("(pointer: coarse)").matches ? T.hintTouch : T.hint;
+  };
+
+  const drawPins = () => {
+    const list = on ? shown(threads().filter((item) => item.page === page)) : [];
+    const live = new Set(list.map((item) => item.id));
+    for (const [id, pin] of pins) if (!live.has(id)) { pin.remove(); pins.delete(id); }
+    for (const item of list) {
+      let pin = pins.get(item.id);
+      if (!pin) {
+        pin = el("button", { class: "kt-pin", type: "button", onclick: () => show(item.id) });
+        pins.set(item.id, pin);
+        layer.append(pin);
+      }
+      pin.item = item;
+      pin.dataset.device = item.device;
+      pin.toggleAttribute("data-resolved", item.resolved);
+      pin.setAttribute("aria-label", `${T.pin} ${item.number}, ${T[item.device]}, ${item.author || T.someone}`);
+      pin.setAttribute("aria-expanded", String(Boolean(open && open.id === item.id)));
+      pin.replaceChildren(item.resolved ? icon("check") : String(item.number));
+    }
+    draftPin.item = on && open && open.draft ? open.draft : null;
+    draftPin.dataset.device = device();
+    place();
+  };
+
+  const closer = () => el("button", { class: "kt-x", type: "button", "aria-label": T.close, onclick: () => shut() }, icon("close"));
+  const head = (item, number) => el("div", { class: "kt-meta" },
+    number && el("span", { class: "kt-num", text: `#${number}` }), icon(item.device), el("span", { text: layout(item) }),
+    item.resolved && el("span", { class: "kt-done", text: T.resolved }), closer());
+  const said = (item) => [
+    el("p", { class: "kt-who" }, el("b", { text: item.author || T.someone, dir: "auto" }), el("time", { datetime: item.created_at, text: when(item.created_at) })),
+    el("p", { class: "kt-text", text: item.body, dir: "auto" }),
+  ];
+
+  // A box to write in. `more` is what the new row adds to the text and the name; `then` runs with the saved row.
+  const writer = (label, button, more, then) => {
+    const name = el("input", { class: "kt-field", type: "text", maxlength: "60", autocomplete: "name", placeholder: T.name, "aria-label": T.name, value: kept("kalyx-testing-name") || "" });
+    const text = el("textarea", { class: "kt-field", rows: more.parent_id ? "1" : "3", maxlength: "2000", placeholder: label, "aria-label": label, dir: "auto" });
+    const error = el("p", { class: "kt-err", role: "alert", text: T.saveErr, hidden: true });
+    const go = el("button", { class: "kt-btn", type: "submit", text: button, disabled: true });
+    text.addEventListener("input", () => { go.disabled = !text.value.trim(); });
+    name.hidden = Boolean(more.parent_id);                       // a reply asks for a name only once it is being written, and only if none is known
+    text.addEventListener("focus", () => { name.hidden = Boolean(more.parent_id && kept("kalyx-testing-name")); });
+    text.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && !go.disabled) form.requestSubmit();
+    });
+    const form = el("form", { class: "kt-form", onsubmit: async (event) => {
+      event.preventDefault();
+      if (!text.value.trim() || go.disabled) return;
+      go.disabled = true;
+      error.hidden = true;
+      kept("kalyx-testing-name", name.value.trim());
+      try {
+        const [row] = await send("POST", "", {
+          ...more, lang, device: device(), vw: between(Math.round(innerWidth), 200, 10000), vh: between(Math.round(innerHeight), 200, 10000),
+          author: name.value.trim(), body: text.value.trim(),
+        }, "return=representation");
+        mine.add(row.id);
+        kept("kalyx-testing-mine", JSON.stringify([...mine]));
+        rows.push(row);
+        text.value = "";
+        then(row);
+      } catch {
+        error.hidden = false;                                    // the text stays in the box: nothing typed is lost
+        go.disabled = false;
+      }
+    } }, name, text, error, el("div", { class: "kt-row" },
+      !more.parent_id && el("button", { class: "kt-link", type: "button", text: T.cancel, onclick: () => shut() }), go));
+    return form;
+  };
+
+  const change = async (item, patch, after) => {                 // resolve, reopen or hide one comment
+    const error = card.querySelector(".kt-acts + .kt-err");
+    try {
+      if (!UUID.test(item.id)) throw new Error("id");
+      await send("PATCH", `?id=eq.${item.id}`, patch, "return=minimal");
+      Object.assign(rows.find((row) => row.id === item.id), patch);
+      after();
+    } catch { error.hidden = false; }
+  };
+
+  const drawCard = (quiet) => {
+    const item = current();
+    if (open && open.id && !item) open = null;                   // someone else removed it
+    card.hidden = !on || !open;
+    const key = card.hidden ? "" : open.id || `${open.draft.selector} ${open.draft.fx} ${open.draft.fy}`;
+    const same = key !== "" && key === card.dataset.key;
+    if (quiet === true && same && card.contains(document.activeElement)) return;   // a background refresh never interrupts typing
+    const typed = same ? [...card.querySelectorAll(".kt-field")].map((field) => [field.value, field === document.activeElement]) : [];
+    card.dataset.key = key;
+    if (card.hidden) return card.replaceChildren();
+    if (open.draft) {
+      card.setAttribute("aria-label", T.write);
+      card.replaceChildren(head({ device: device(), vw: Math.round(innerWidth) }), writer(T.write, T.post, { page, ...open.draft }, (row) => {
+        open = { id: row.id };
+        draw();
+        card.focus({ preventScroll: true });
+      }));
+    } else {
+      const asking = open.asking;
+      card.setAttribute("aria-label", `${T.pin} ${item.number}`);
+      card.replaceChildren(...[
+        head(item, item.number), ...said(item),
+        !find(item.selector) && el("p", { class: "kt-note", text: T.lost }),
+        ...item.replies.map((reply) => el("div", { class: "kt-reply" }, ...said(reply))),
+        writer(T.writeReply, T.reply, { parent_id: item.id, page: item.page, selector: item.selector, fx: item.fx, fy: item.fy, spot: item.spot }, () => draw()),
+        el("div", { class: "kt-acts" }, asking
+          ? [el("span", { class: "kt-ask", text: T.delAsk }),
+            el("button", { class: "kt-link", type: "button", text: T.yes, onclick: () => change(item, { hidden: true }, shut) }),
+            el("button", { class: "kt-link", type: "button", text: T.no, onclick: () => { open = { id: item.id }; draw(); } })]
+          : [el("button", { class: "kt-link", type: "button", text: item.resolved ? T.reopen : T.resolve, onclick: () => change(item, { resolved: !item.resolved }, item.resolved ? draw : shut) }),
+            mine.has(item.id) && el("button", { class: "kt-link", type: "button", text: T.del, onclick: () => { open = { id: item.id, asking: true }; draw(); } })]),
+        el("p", { class: "kt-err", role: "alert", text: T.saveErr, hidden: true }),
+      ].filter(Boolean));
+    }
+    const fields = [...card.querySelectorAll(".kt-field")];
+    if (fields.length === typed.length) fields.forEach((field, index) => {   // the card was redrawn: what was typed in it stays
+      field.value = typed[index][0];
+      field.dispatchEvent(new Event("input"));
+      if (typed[index][1]) field.focus({ preventScroll: true });
+    });
+    placeCard();
+  };
+
+  const seg = (key, label, count, chosen, pick) => el("button", { class: "kt-seg", type: "button", "data-key": key, "aria-pressed": String(chosen), onclick: () => { pick(); draw(); } },
+    el("span", { text: label }), el("i", { text: String(count) }));
+  const drawPanel = () => {
+    side.hidden = !on || !panel;
+    if (side.hidden) return side.replaceChildren();
+    const focused = side.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+    const scrolled = side.querySelector(".kt-scroll")?.scrollTop || 0;
+    const every = threads();
+    const visible = (list) => list.filter((item) => showResolved || !item.resolved);
+    const scoped = every.filter((item) => scope === "all" || item.page === page);
+    const list = shown(scoped);
+    const check = el("input", { type: "checkbox", "data-key": "resolved", checked: showResolved, onchange: () => { showResolved = check.checked; draw(); } });
+    const copy = el("button", { class: "kt-link", type: "button", "data-key": "copy", text: T.copy, onclick: async () => {
+      await copyText(report());
+      copy.textContent = T.copied;
+      setTimeout(() => { copy.textContent = T.copy; }, 2000);
+    } });
+    side.replaceChildren(
+      el("header", { class: "kt-top" }, el("h2", { text: T.comments }), el("button", { class: "kt-x", type: "button", "data-key": "close", "aria-label": T.close, onclick: () => { panel = false; draw(); lister.focus(); } }, icon("close"))),
+      el("div", { class: "kt-segs" },
+        seg("page", T.thisPage, visible(every.filter((item) => item.page === page)).length, scope === "page", () => { scope = "page"; }),
+        seg("pages", T.allPages, visible(every).length, scope === "all", () => { scope = "all"; })),
+      el("div", { class: "kt-segs" },
+        seg("all", T.all, visible(scoped).length, kind === "all", () => { kind = "all"; }),
+        seg("desktop", T.desktop, visible(scoped).filter((item) => item.device === "desktop").length, kind === "desktop", () => { kind = "desktop"; }),
+        seg("phone", T.phone, visible(scoped).filter((item) => item.device === "phone").length, kind === "phone", () => { kind = "phone"; })),
+      el("label", { class: "kt-check" }, check, el("span", { text: T.showResolved })),
+      el("div", { class: "kt-scroll" },
+        failed && el("p", { class: "kt-err", role: "alert", text: T.loadErr }),
+        list.length
+          ? el("ol", { class: "kt-list" }, list.map((item) => el("li", {}, el("button", { class: "kt-item", type: "button", "data-key": item.id, "aria-current": open && open.id === item.id ? "true" : false, onclick: () => visit(item) },
+            el("span", { class: "kt-mini", "data-device": item.device, "data-resolved": item.resolved, text: String(item.number) }),
+            el("span", { class: "kt-line" }, icon(item.device), el("span", { text: layout(item) }), el("time", { datetime: item.created_at, text: when(item.created_at) })),
+            el("b", { text: item.author || T.someone, dir: "auto" }),
+            el("span", { class: "kt-excerpt", text: item.body, dir: "auto" }),
+            el("span", { class: "kt-sub", dir: "auto", text: [item.resolved && T.resolved, item.replies.length && `${T.replies}: ${item.replies.length}`, item.page !== page && item.page].filter(Boolean).join(" · ") })))))
+          : !failed && el("p", { class: "kt-empty", text: T.empty })),
+      el("footer", { class: "kt-foot" }, copy, el("button", { class: "kt-link", type: "button", "data-key": "refresh", text: T.refresh, onclick: load })),
+    );
+    side.querySelector(".kt-scroll").scrollTop = scrolled;
+    if (focused) side.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
+  };
+
+  const draw = (quiet) => {                                      // quiet: a refresh in the background
+    drawBar();
+    drawPins();
+    drawCard(quiet);
+    drawPanel();
+  };
+
+  // ---- actions
+  const load = async () => {
+    try {
+      // ponytail: one request brings every row, and the service stops at 1000. Page through them if testing ever gets there.
+      rows = (await send("GET", "?select=*&order=num.asc")).filter((row) => UUID.test(row.id))
+        .map((row) => ({ ...row, device: row.device === "phone" ? "phone" : "desktop" }));
+      failed = false;
+    } catch { failed = true; }
+    draw(true);
+  };
+  const turn = (value) => {
+    on = value;
+    kept("kalyx-testing", on ? "1" : "0");
+    if (!on) { arm(false); open = null; panel = false; }
+    draw();
+    if (on) load();
+  };
+  const arm = (value) => {
+    armed = on && value;
+    if (armed) { open = null; if (device() === "phone") panel = false; }
+    document.documentElement.classList.toggle("kt-armed", armed);
+    outline.hidden = true;
+    draw();
+  };
+  const shut = () => {
+    const back = open && open.id ? pins.get(open.id) : adder;
+    open = null;
+    draw();
+    (back && back.isConnected && !back.hidden ? back : adder).focus({ preventScroll: true });
+  };
+  const show = (id) => {
+    open = { id };
+    if (device() === "phone") panel = false;
+    draw();
+    const item = current();
+    if (!item) return;
+    reveal(item);
+    card.focus({ preventScroll: true });
+  };
+  const visit = (item) => {                                      // from the list: this page's comment opens, another page's is gone to
+    if (item.page === page) return show(item.id);
+    const target = new URL(item.page, ROOT);                     // the page name comes from the table: never leave this site on it
+    if (target.origin === ROOT.origin && target.pathname.startsWith(ROOT.pathname)) location.href = `${target.href}#kt-${item.id}`;
+  };
+  const startDraft = (target, x, y) => {
+    const anchor = target.ownerSVGElement || target;             // a drawing counts as one thing
+    const box = anchor.getBoundingClientRect();
+    open = { draft: {
+      selector: pathTo(anchor), spot: describe(anchor),
+      fx: between((x - box.left) / (box.width || 1), 0, 1), fy: between((y - box.top) / (box.height || 1), 0, 1),
+    } };
+    arm(false);
+    reveal(open.draft);
+    card.querySelector("textarea").focus({ preventScroll: true });
+  };
+
+  const report = () => {                                         // every comment as plain text, to paste to whoever fixes things
+    const every = threads();
+    const lines = [`Website comments: ${every.filter((item) => !item.resolved).length} open, ${every.filter((item) => item.resolved).length} resolved`];
+    for (const name of [...new Set(every.map((item) => item.page))].sort()) {
+      lines.push("", name);
+      for (const item of every.filter((one) => one.page === name)) {
+        lines.push(`  #${item.number} · ${item.device} · ${item.vw} x ${item.vh} px · ${item.resolved ? "resolved" : "open"} · ${item.author || "visitor"} · ${item.created_at.slice(0, 16).replace("T", " ")} UTC`,
+          `    on: ${item.spot}`, ...item.body.split("\n").map((line) => `    ${line}`),
+          ...item.replies.map((reply) => `    > ${reply.author || "visitor"} (${reply.device}): ${reply.body.replace(/\n/g, " ")}`));
+      }
+    }
+    return lines.join("\n");
+  };
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); } catch {
+      const box = el("textarea", { class: "sr" });
+      box.value = text;
+      root.append(box);
+      box.select();
+      document.execCommand("copy");
+      box.remove();
+    }
+  };
+
+  // ---- listening
+  document.addEventListener("click", (event) => {                // while armed, a click on the page places a comment and does nothing else
+    if (!armed || root.contains(event.target)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    startDraft(event.target, event.clientX, event.clientY);
+  }, true);
+  document.addEventListener("click", () => {                     // a menu or a filter may have moved things
+    if (on) [60, 400].forEach((wait) => setTimeout(place, wait));
+  });
+  document.addEventListener("mousemove", (event) => {
+    if (!armed || root.contains(event.target)) return void (outline.hidden = true);
+    const box = (event.target.ownerSVGElement || event.target).getBoundingClientRect(), base = layer.getBoundingClientRect();
+    Object.assign(outline.style, { left: `${box.left - base.left}px`, top: `${box.top - base.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+    outline.hidden = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!on) return;
+    if (event.key === "Escape") {
+      if (armed) arm(false);
+      else if (open) shut();
+      else if (panel) { panel = false; draw(); lister.focus(); }
+      return;
+    }
+    const field = event.target.closest && event.target.closest("input, textarea, select, [contenteditable]");
+    if ((event.key || "").toLowerCase() === "c" && !field && !event.metaKey && !event.ctrlKey && !event.altKey) arm(!armed);
+  });
+  let queued = false;
+  const later = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; place(); });
+  };
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", () => { drawBar(); draftPin.dataset.device = device(); place(); placeCard(); });
+  addEventListener("load", place);
+  new ResizeObserver(later).observe(document.body);
+  if (window.visualViewport) {                                   // keep the phone sheet above the on-screen keyboard
+    const keys = () => root.style.setProperty("--kt-keys", `${Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop)}px`);
+    visualViewport.addEventListener("resize", keys);
+    visualViewport.addEventListener("scroll", keys);
+  }
+  setInterval(() => { if (on && !document.hidden) load(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (on && !document.hidden) load(); });
+
+  // ---- start, once the styles are in
+  const styles = el("link", { rel: "stylesheet", href: new URL("testing.css", script.src).href });
+  styles.addEventListener("load", async () => {
+    document.body.append(root);
+    const wanted = (location.hash.match(/^#kt-(.+)$/) || [])[1];  // arriving from the list on another page
+    if (wanted && UUID.test(wanted)) { on = true; kept("kalyx-testing", "1"); }
+    draw();
+    if (!on) return;
+    await load();
+    if (wanted && UUID.test(wanted)) {
+      history.replaceState(null, "", location.pathname + location.search);
+      show(wanted);
+    }
+  });
+  document.head.append(styles);
+})();

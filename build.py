@@ -532,6 +532,7 @@ def shell(p, title, description, body):
 </main>
 {footer(p)}
 <script src="{p.a('site.js')}" defer></script>
+<script src="{p.a('testing.js')}" defer></script>
 </body>
 </html>
 """
