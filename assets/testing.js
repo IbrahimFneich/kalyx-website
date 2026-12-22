@@ -191,6 +191,7 @@
   // ---- drawing
   const drawBar = () => {
     root.classList.toggle("on", on);
+    document.documentElement.classList.toggle("kt-on", on);        // the page moves its own corner button out of the bar's way
     switcher.setAttribute("aria-checked", String(on));
     adder.hidden = lister.hidden = !on;
     adder.setAttribute("aria-pressed", String(armed));

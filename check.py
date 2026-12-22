@@ -20,6 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SITE = ROOT / "_site"
 DOCS = {"en": "Kalyx Website Content - Developer Copy (English).docx", "ar": "محتوى موقع كاليكس - نسخة المبرمج (عربي).docx"}
 YEAR = str(datetime.date.today().year)
+# Blanks of the documents that have been answered since: the site must show the answer in the blank's place.
+ANSWERED = {"[whatsapp number]": "+961 81 610 094", "[رقم الواتساب]": "+961 81 610 094"}
 
 # Paragraphs of the documents that speak to the developer (page labels, the site map, the field table, notes),
 # by paragraph number. The two documents are written line for line, so the numbers are the same in both.
@@ -124,6 +126,8 @@ def site_text(lang):
 
 def found(line, text):
     line = line.casefold()
+    for blank, answer in ANSWERED.items():
+        line = line.replace(blank, answer)
     if line in text or line.replace("[year]", YEAR).replace("[السنة]", YEAR) in text:      # the copyright line shows the year
         return True
     quote = re.match(r'^(["“«].*["”»])\s*-\s*(.*)$', line)             # a testimonial: the quote, then who said it
