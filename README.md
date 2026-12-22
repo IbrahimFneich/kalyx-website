@@ -30,6 +30,8 @@ For a site served from a sub-folder, pass it: `python3 build.py --base /kalyx-we
 | `assets/site.js` | The folding menu, the case filter, the request form |
 | `assets/*.svg` | The logo, converted from the supplied logo files, never redrawn |
 | `check.py` | Checks the built site, and the copy against the client's documents |
+| `admin.py` | Runs the Our work admin on this computer and saves what it edits into the content files |
+| `assets/admin.css`, `assets/admin.js` | The admin page itself, built into `_site/admin/` |
 | `PRODUCT.md`, `DESIGN.md` | What the site is for and the rules of its look |
 
 ## Blanks the client still has to fill
@@ -41,6 +43,29 @@ python3 build.py --blanks      # lists every blank that is still open
 ```
 
 To fill one, replace the bracketed text in both `content/en.json` and `content/ar.json`, then build again.
+
+## The Our work admin (test build, no sign-in)
+
+A page for adding and editing cases without touching the files by hand.
+
+```sh
+python3 admin.py               # builds the site, then open http://127.0.0.1:8170/admin/
+python3 admin.py --check       # tries the save rules on a throwaway copy of the content: PASS or FAIL
+```
+
+| It edits | Where that is kept |
+|:--|:--|
+| The cases: add, edit, hide, reorder, delete | `cases` in both content files |
+| The three cases under "Selected work" on Home | `home.work.selected`, as case ids |
+| The client list on Our work, by sector | `work.clients.groups`; while it is empty the site shows the blank from the copy |
+
+- **Both languages side by side.** Every text of a case is typed in English and in Arabic; a case cannot be saved with one of them missing. Something not known yet goes in `[square brackets]` and shows as a blank.
+- **The preview is the real page.** The right-hand side draws the case page, Our work and Home, in either language, with what is in the form. `build.py` writes those pages into the admin as templates, so the preview cannot drift from the site. Open `admin/?selftest` to compare them with the built pages, byte for byte.
+- **Saving** rewrites only those three parts of `content/en.json` and `content/ar.json`, rebuilds `_site/` and runs `check.py`. A save that would break the site is undone and the reason is shown on the field.
+- **A case's number** on the site is its place among the cases that are not hidden. Its `id` in the content files never changes and is never used again.
+- **A case's address** (`/work/name.html`) is made from its English name when it is added and cannot change after the first save.
+
+There is no sign-in yet, so `admin.py` listens on `127.0.0.1` only and accepts a save only from the page it served itself. The admin page is also part of the built site (`/admin/`, kept out of search engines). On a plain web server such as GitHub Pages nothing can be saved: a change stays in that browser as a draft and no visitor sees it. Publishing from the live page needs the sign-in that is not built yet; until then, save on this computer and push.
 
 ## The request form
 
@@ -55,7 +80,7 @@ The form checks the seven fields and shows the client's own confirmation and err
 - **Headings in sentence case.** The brand guidelines ask for it ("How we work"); the copy writes nine headings in Title Case. They are listed in `SENTENCE` at the top of `build.py`; delete a line to show that heading as the copy has it.
 - **Arabic typefaces.** The guidelines name none. The site uses Alexandria for headlines (drawn as the Arabic partner of Montserrat) and Noto Sans Arabic for text.
 - **Case pages** have no page title or search description in the copy. They use the case name and the challenge sentence.
-- **Home shows cases 1, 2 and 8** under "Selected work" (`home.work.selected` in the content files).
+- **Home shows cases 1, 2 and 8** under "Selected work" (`home.work.selected` in the content files, editable in the admin).
 - **The case filter** on Our work is by service area. Case 8 ("most of the eight service areas") is listed under the six areas its deliverables name.
 - **No photographs.** None were supplied, so the site uses none.
 - **The site root** opens Arabic for a browser set to Arabic and English for every other.

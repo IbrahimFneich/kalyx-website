@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks the built site. Run python3 build.py first.
 
-    python3 check.py                  structure: links, language twins, one h1, title, description, no stray blank
+    python3 check.py                  structure: links, language twins, one h1, title, description, no stray blank,
+                                      and the Our work admin page with the templates its preview fills in
     python3 check.py --docs FOLDER    also the copy: every paragraph of the client's two Word documents is on the site
 
 The client's documents are not in this repository. When they sit in ../Kalyx/Docs the copy check runs by itself.
@@ -9,6 +10,7 @@ The client's documents are not in this repository. When they sit in ../Kalyx/Doc
 import argparse
 import datetime
 import html
+import json
 import pathlib
 import re
 import sys
@@ -58,6 +60,42 @@ def structure():
         if re.search(r"\{[a-zA-Z_]+[\[(]|>None<", src):
             problems.append(f"{rel}: template text leaked into the page")
     print(f"structure: {len(pages)} pages checked, {len(problems)} problems")
+    print("\n".join(problems))
+    return not problems
+
+
+# The marks each template of the admin's preview must carry (see admin_templates in build.py).
+ADMIN_MARKS = {
+    "casePage": "slug number name areasText client challenge delivered levelsText result testimonialRow title description "
+                "prevSlug prevName nextSlug nextName",
+    "workPage": "rows clients", "homePage": "cards", "row": "slug number name areasText levelsText resultLine areas",
+    "card": "slug number name areasText resultLine", "testimonialRow": "figure", "figure": "quote caption", "caption": "who",
+    "factRow": "label value", "clientsList": "rows", "slot": "text",
+}
+
+
+def admin():
+    page, problems = SITE / "admin" / "index.html", []
+    if not page.is_file():
+        problems.append("admin/index.html: missing")
+    else:
+        src = page.read_text(encoding="utf-8")
+        for ref in re.findall(r'<(?:link|script|img|a)\b[^>]*?(?:href|src)="([^"]+)"', src.split('<script type="application/json"')[0]):
+            if not ref.startswith("http") and not (page.parent / ref).resolve().is_file():
+                problems.append(f"admin/index.html: broken reference {ref}")
+        for name in ("admin.css", "admin.js"):
+            if not (SITE / "assets" / name).is_file():
+                problems.append(f"assets/{name}: missing")
+        data = json.loads(re.search(r'<script type="application/json" id="kx-data">(.*?)</script>', src, flags=re.S).group(1))
+        for lang in ("en", "ar"):
+            for name, marks in ADMIN_MARKS.items():
+                absent = [mark for mark in marks.split() if f"@@{mark}@@" not in data["templates"][lang][name]]
+                if absent:
+                    problems.append(f"admin/index.html: the {lang} {name} template has no mark for {', '.join(absent)}")
+            for case in data["state"]["cases"]:
+                if case["hidden"] == (SITE / lang / "work" / f"{case['slug']}.html").is_file():
+                    problems.append(f"admin/index.html: case {case['id']} and its {lang} page disagree on whether it is hidden")
+    print(f"admin: 1 page checked, {len(problems)} problems")
     print("\n".join(problems))
     return not problems
 
@@ -126,6 +164,7 @@ if __name__ == "__main__":
     if not SITE.exists():
         sys.exit("no _site folder: run python3 build.py first")
     passed = structure()
+    passed = admin() and passed
     docs = args.docs or ROOT.parent / "Kalyx" / "Docs"
     if args.docs or docs.exists():
         passed = copy(docs) and passed
