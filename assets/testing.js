@@ -1,7 +1,7 @@
 // Kalyx website: the Testing switch. Off, the site is as it is. On, anyone can pin a comment to a spot on a page.
 // Comments are shared by everyone: one Supabase table with no sign-in, whose rules are in comments.sql. Each comment
-// keeps the layout it was written in, Desktop or Phone. With the switch on, every section can also be shown in three
-// arrangements: 1 is the site as built, 2 and 3 are in layouts.css, and a pick is shared by everyone (the "layouts"
+// keeps the layout it was written in, Desktop or Phone. With the switch on, every section can also be shown in five
+// arrangements: 1 is the site as built, 2 to 5 are in layouts.css (4 and 5 are the bold ones), and a pick is shared by everyone (the "layouts"
 // table, layouts.sql). When testing ends, take this file's <script> out of the page: all of it goes with it.
 (() => {
   if (window.top !== window.self) return;                        // never inside the admin's preview frame
@@ -12,6 +12,7 @@
   const PHONE = "(max-width: 860px)";                            // the site's one-column layout
   const LOOKS = API.replace(/comments$/, "layouts");              // the arrangement picked for each section
   const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+  const LAYOUTS = [1, 2, 3, 4, 5];                               // 1 is the site as built
 
   const lang = document.documentElement.lang === "ar" ? "ar" : "en";
   const T = {
@@ -139,11 +140,11 @@
     key: `${TEMPLATE}/${node.matches(".site-footer") ? "f" : index}`,
     kind: (KINDS.find(([, mark]) => node.matches(mark) || node.querySelector(mark)) || ["text"])[0],
   }));
-  const valid = (list) => Object.fromEntries(Object.entries(list || {}).filter(([key, look]) => /^[a-z-]{2,24}\/(\d{1,2}|f)$/.test(key) && [1, 2, 3].includes(look)));
+  const valid = (list) => Object.fromEntries(Object.entries(list || {}).filter(([key, look]) => /^[a-z-]{2,24}\/(\d{1,2}|f)$/.test(key) && LAYOUTS.includes(look)));
 
   // ---- state
   let on = kept("kalyx-testing") === "1";
-  let picks = (() => { try { return valid(JSON.parse(kept("kalyx-testing-looks"))); } catch { return {}; } })();   // section key -> 1, 2 or 3; the last known picks show at once
+  let picks = (() => { try { return valid(JSON.parse(kept("kalyx-testing-looks"))); } catch { return {}; } })();   // section key -> its layout; the last known picks show at once
   const saving = new Map();                                      // picks on their way to the table: a refresh must not undo them
   let rows = [];                                                 // every row, hidden ones too: they keep the numbers steady
   let failed = false;                                            // the last load did not work
@@ -233,7 +234,11 @@
       const look = on ? picks[section.key] || 1 : 1;
       if (on) section.node.dataset.kind = section.kind; else delete section.node.dataset.kind;
       if (look > 1) section.node.dataset.look = look; else delete section.node.dataset.look;
-      if (section.kind === "faq") allOpen(section.node, look === 3);
+      if (section.kind === "faq") {
+        allOpen(section.node, look === 3);
+        // layout 4 shows the open answer beside the questions, so one is always open to begin with
+        if (look === 4 && !section.node.querySelector("details[open]")) section.node.querySelector("details").open = true;
+      }
       if (!on) {
         if (section.toggle) section.toggle.remove();
         section.toggle = null;
@@ -242,7 +247,7 @@
       if (!section.toggle) {
         section.toggle = el("div", { class: "kt kt-looks", role: "group", "aria-label": T.look },
           el("span", { text: T.look }),
-          [1, 2, 3].map((number) => el("button", { type: "button", text: String(number), "aria-label": `${T.look} ${number}`, onclick: () => pick(section, number) })),
+          LAYOUTS.map((number) => el("button", { type: "button", text: String(number), "aria-label": `${T.look} ${number}`, onclick: () => pick(section, number) })),
           el("b", { role: "alert", text: T.lookErr, hidden: true }));
         section.node.append(section.toggle);
       }

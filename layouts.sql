@@ -1,11 +1,11 @@
 -- The layout picked for each section of the test site, for the Testing switch (assets/testing.js).
--- Layout 1 is the site as built; 2 and 3 are the alternatives in assets/layouts.css.
+-- Layout 1 is the site as built; 2 to 5 are the alternatives in assets/layouts.css.
 -- One row per section. Anyone with the page can read and change a pick; nothing else can be written.
 -- Applied to the Supabase project of the test site (the same one as comments.sql).
 
 create table public.layouts (
   key text primary key check (key ~ '^[a-z-]{2,24}/([0-9]{1,2}|f)$'),   -- page kind and section, e.g. home/3 or area/f
-  choice smallint not null check (choice between 1 and 3),
+  choice smallint not null check (choice between 1 and 5),
   updated_at timestamptz not null default now()
 );
 
