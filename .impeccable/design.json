@@ -330,9 +330,16 @@
     {
       "name": "Calyx Rise",
       "kind": "custom",
-      "description": "Four logo Y-arms stacked, set down into place once from the top arm; one per page at most.",
-      "html": "<svg class=\"ds-rise\" viewBox=\"1250.25 536.25 414.75 555.75\" aria-hidden=\"true\"><g transform=\"translate(0 312)\"><path class=\"ds-arm\" style=\"--n:3\" fill=\"#AA5768\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 208)\"><path class=\"ds-arm\" style=\"--n:2\" fill=\"#FBE9C6\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 104)\"><path class=\"ds-arm\" style=\"--n:1\" fill=\"#6B1E33\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g><path class=\"ds-arm\" style=\"--n:0\" fill=\"#E3B23C\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g></svg>",
+      "description": "Four logo Y-arms stacked with ground showing between them, set down into place once from the top arm; one per page at most.",
+      "html": "<svg class=\"ds-rise\" viewBox=\"1250.25 536.25 414.75 627.75\" aria-hidden=\"true\"><g transform=\"translate(0 384)\"><path class=\"ds-arm\" style=\"--n:3\" fill=\"#AA5768\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 256)\"><path class=\"ds-arm\" style=\"--n:2\" fill=\"#FBE9C6\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g transform=\"translate(0 128)\"><path class=\"ds-arm\" style=\"--n:1\" fill=\"#6B1E33\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g><g><path class=\"ds-arm\" style=\"--n:0\" fill=\"#E3B23C\" d=\"M 1250.25 536.25 L 1437.75 661.5 C 1450.75 672 1463.75 672 1476.75 661.5 L 1665 536.25 L 1665 618.75 C 1665 631.25 1659.25 642.5 1647.75 652.5 L 1457.5 780 L 1267.5 652.5 C 1256 642.5 1250.25 631.25 1250.25 618.75 Z\"/></g></svg>",
       "css": ".ds-rise { display: block; width: 200px; height: auto; overflow: visible; } @media (prefers-reduced-motion: no-preference) { .ds-arm { animation: ds-arm-in .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--n) * .14s + .12s); } } @keyframes ds-arm-in { from { transform: translateY(-130px); opacity: 0; } }"
+    },
+    {
+      "name": "Arms Pattern",
+      "kind": "custom",
+      "description": "The guidelines' exact arms pattern as the ground of the closing call to action: one patterned band per page, whole rows only.",
+      "html": "<div class=\"ds-pattern\"><h3>Every partnership begins with a first meeting.</h3></div>",
+      "css": ".ds-pattern { padding: 64px 32px; background: #6B1E33 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='32' viewBox='0 0 132 32'%3E%3Cpath fill='%23793034' d='M 13 4.25 L 31.08 16.33 C 32.34 17.34 33.59 17.34 34.84 16.33 L 53 4.25 L 53 12.2 C 53 13.41 52.45 14.49 51.34 15.46 L 32.99 27.75 L 14.66 15.46 C 13.55 14.49 13 13.41 13 12.2 Z M 79 27.75 L 97.08 15.67 C 98.34 14.66 99.59 14.66 100.84 15.67 L 119 27.75 L 119 19.8 C 119 18.59 118.45 17.51 117.34 16.54 L 98.99 4.25 L 80.66 16.54 C 79.55 17.51 79 18.59 79 19.8 Z'/%3E%3C/svg%3E\") 50% 0 / auto 32px repeat round; } .ds-pattern h3 { margin: 0; max-width: 24ch; font: 700 32px/1.2 Montserrat, Arial, sans-serif; color: #FFFFFF; }"
     }
   ],
   "narrative": {
@@ -349,7 +356,7 @@
     "rules": [
       {
         "name": "The Fixed Shades Rule",
-        "body": "Only the twelve brand colours exist. No tints made with transparency, no new shades, no gradients.",
+        "body": "Only the twelve brand colours exist. No tints made with transparency, no new shades, no gradients. The one shade outside the twelve is the pattern's (#793034): gold at 12% on burgundy, as the guidelines define it, painted flat.",
         "section": "colors"
       },
       {
@@ -406,7 +413,7 @@
     "donts": [
       "Don't use gradients, glows, drop shadows or transparency tints. Colour stays flat.",
       "Don't set gold text on white or paper. Don't set any text in light rose.",
-      "Don't place more than one calyx rise on a page, and don't use the logo's arms pattern as a texture.",
+      "Don't place more than one calyx rise on a page, and don't let its arms touch. Don't put the arms pattern on a second surface: it belongs to the closing call to action only.",
       "Don't add photographs, stock imagery, flowers, petals or pink surfaces.",
       "Don't set an uppercase kicker above a section headline. The label role carries supplied copy only.",
       "Don't retype, recolour, box or rotate the logo. Use only the supplied files, with the wordmark at 80 px wide or more.",

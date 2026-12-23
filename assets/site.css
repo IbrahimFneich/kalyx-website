@@ -204,7 +204,8 @@ html[lang="ar"] .testimonial blockquote p { line-height: 1.7; }
 .testimonial figcaption { margin-top: 16px; color: var(--muted); }
 
 /* ---------- closing call to action and footer */
-.cta { padding-block: clamp(56px, 8vw, 112px); background: var(--burgundy); color: var(--white); }
+/* the arms pattern, the one patterned surface of a page: whole rows only, so no arm is cut at the band's top or bottom edge */
+.cta { padding-block: clamp(56px, 8vw, 112px); background: var(--burgundy) url(arms-pattern.svg) 50% 0 / auto 32px repeat round; color: var(--white); }
 .cta h2 { max-width: 24ch; font-weight: 700; font-size: clamp(28px, 2.4vw + 14px, 40px); line-height: 1.2; color: var(--white); }
 html[lang="ar"] .cta h2 { line-height: 1.5; }
 .cta .lead { max-width: 52ch; margin-top: 16px; }

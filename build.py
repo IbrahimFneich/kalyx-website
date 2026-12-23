@@ -93,8 +93,8 @@ def icon(name, cls=""):
 
 
 def rise():
-    """The calyx rise: four arms stacked one inside the other, set down from the top arm. One per page at most."""
-    step = 104
+    """The calyx rise: four arms stacked with a clear gap between them, set down from the top arm. One per page at most."""
+    step = 128                                  # as the guidelines draw it: an arm is 105 deep, so 23 of ground shows between two
     arms = "".join(
         f'<g transform="translate(0 {i * step})"><path class="arm" style="--n:{i}" fill="{colour}" d="{ARM}"/></g>'
         for i, colour in reversed(list(enumerate(RISE_ON_LIGHT))))
