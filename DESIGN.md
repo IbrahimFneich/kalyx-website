@@ -142,7 +142,7 @@ components:
 
 Kalyx is the structure around the client's success, so the site is a firm white grid set in burgundy type: calm, solid, precise, never loud. The page is a brand-book page. Paper and white grounds alternate band by band, hairlines divide content instead of boxes, and the one burgundy closing field holds the request. There are no photographs, no stock, and no decoration that the brand guidelines do not supply.
 
-The only drawn shapes come from the logo's Y. The calyx rise is four stacked arms that are set down into place once on load, the top arm first. The gold rule is a 32 x 4 px bar above a headline or a key figure. Every count the firm names (3 levels, 8 areas, 7 stages) is set as a large burgundy numeral. The brand's own line icons are the only pictograms. Missing client data shows as a marked light-gold slot, never as invented content.
+The only drawn shapes come from the logo's Y. The calyx rise is four stacked arms, with ground showing between them, that are set down into place once on load, the top arm first. The arms pattern is the ground of the closing call to action. The gold rule is a 32 x 4 px bar above a headline or a key figure. Every count the firm names (3 levels, 8 areas, 7 stages) is set as a large burgundy numeral. The brand's own line icons are the only pictograms. Missing client data shows as a marked light-gold slot, never as invented content.
 
 Arabic and English are equals. The Arabic pages are a full right-to-left mirror with their own typefaces and roomier leading. Arrows flip to follow the reading direction.
 
@@ -179,7 +179,7 @@ The brand also fixes light rose (#D99AA8) and blush (#F8E1E5). The build declare
 - **Line** (line): every hairline divider and card border. On burgundy (under the header, above the footer) the hairline is rose.
 
 ### Named Rules
-**The Fixed Shades Rule.** Only the twelve brand colours exist. No tints made with transparency, no new shades, no gradients.
+**The Fixed Shades Rule.** Only the twelve brand colours exist. No tints made with transparency, no new shades, no gradients. The one shade outside the twelve is the pattern's (#793034): the guidelines define the pattern as gold at 12% on burgundy, and the site paints that mix as one flat colour.
 
 **The Gold Never On White Rule.** Gold never carries text on a white or paper ground. On light grounds gold is only a bar, rule or underline. Gold text appears only on burgundy.
 
@@ -277,7 +277,10 @@ A burgundy Montserrat 600 label with a 2 px gold underline offset 7 px and a tra
 Montserrat 600 14/20 in white on the burgundy header, with a 3 px bottom bar that is clear at rest. A link turns gold on hover, and the current page carries a gold bar. The language switch is in gold Alexandria. A gold small button ("Request a consultation") stays in the bar at every width. Under 1080 px the links fold into a full-width burgundy panel of 16/24 rows divided by rose hairlines.
 
 ### Signature: The Calyx Rise
-Four Y-arms from the logo stacked one inside the other, coloured top to bottom gold, burgundy, light gold, rose. On load each arm comes down 130 px into place from above, the top arm first, staggered by 0.14 s, with the brand ease. Reduced motion shows it static. On Home it is about 330 px wide at the hero's end, and on a phone it sits beside the headline (22% of the screen width, 68 to 132 px), where the headline steps down to 9% of the width so its two lines still fit.
+Four Y-arms from the logo stacked one under the other, coloured top to bottom gold, burgundy, light gold, rose. The arms do not touch: each sits 128 units under the one above and an arm is 105 deep, so a band of ground shows between two, as in the guidelines' own drawing. On load each arm comes down 130 px into place from above, the top arm first, staggered by 0.14 s, with the brand ease. Reduced motion shows it static. On Home it is about 330 px wide at the hero's end, and on a phone it sits beside the headline (22% of the screen width, 68 to 132 px), where the headline steps down to 9% of the width so its two lines still fit.
+
+### Signature: The Arms Pattern
+The exact arms pattern of the guidelines: the logo's arm, 40 px wide, in columns 66 px apart that alternate pointing down and up, in rows 32 px apart (the proportions of the guidelines' cover, 1 : 1.65 : 0.8), painted in #793034, which is gold at 12% on burgundy. It is the ground of the closing call to action on every page and of no other surface, so a page has one patterned band and the header and footer stay plain burgundy, as on the guidelines' cover. Rows are always whole: the tile is fitted to the band's height, so no arm is cut at its top or bottom edge. The file is `assets/arms-pattern.svg`. The guidelines list the pattern for covers; the owner asked for it on the site.
 
 ### Signature: Numbered rows
 Levels, stages and areas share one shape: a large burgundy numeral, a heading and a short text, opened by a 2 px burgundy rule and divided by line hairlines. Levels add a 32 px line icon. Area page heads carry a giant numeral badge with the area's 48 px icon.
@@ -300,7 +303,8 @@ Missing client data appears as an inline light-gold slot: a 1 px dashed bronze b
 ### Don't:
 - **Don't** use gradients, glows, drop shadows or transparency tints. Colour stays flat.
 - **Don't** set gold text on white or paper. Don't set any text in light rose.
-- **Don't** place more than one calyx rise on a page, and don't use the logo's arms pattern as a texture.
+- **Don't** place more than one calyx rise on a page. Don't let the arms of the rise touch.
+- **Don't** put the arms pattern on a second surface. It belongs to the closing call to action only; every other burgundy field is plain.
 - **Don't** add photographs, stock imagery, flowers, petals or pink surfaces.
 - **Don't** set an uppercase kicker above a section headline. The label role carries supplied copy only.
 - **Don't** retype, recolour, box or rotate the logo. Use only the supplied files, with the wordmark at 80 px wide or more.

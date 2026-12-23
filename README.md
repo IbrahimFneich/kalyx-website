@@ -119,5 +119,7 @@ The form checks the seven fields and shows the client's own confirmation and err
 - **WhatsApp.** The owner gave the number (+961 81 610 094; the documents still show the blank). It is the WhatsApp line of `contact.details` in both content files, and every WhatsApp link is drawn from that one line: the corner button on every page, the button under the Contact intro, the link in Contact details and the line in the footer. Put the blank back and all four disappear. `ANSWERED` in `check.py` tells the copy check which blanks have been answered.
 - **The rise is set down from the top.** The owner asked for the mark to build from the top arm down; each arm comes in from above.
 - **On a phone the rise sits beside the headline** (Home and How we work), not above it, asked for by the owner.
+- **The arms of the rise do not touch.** The owner asked for the gap that the guidelines' own drawing shows. Each arm sits 128 units under the one above (`step` in `rise()`); at 104 they touched.
+- **The arms pattern is the ground of the closing band.** The guidelines list the pattern for covers only, as a band behind the title; the owner asked for it on the site. It is on the closing call to action of every page and on no other surface (`assets/arms-pattern.svg`, set in `.cta` in `assets/site.css`). Its colour, #793034, is the guidelines' gold at 12% on burgundy, mixed flat.
 - **No photographs.** None were supplied, so the site uses none.
 - **The site root** opens Arabic for a browser set to Arabic and English for every other.
