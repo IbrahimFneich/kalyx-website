@@ -247,12 +247,15 @@
     }
   };
   const dress = () => {                                          // each section in its picked layout, with its switch; off, the site as built
-    if (on && !looksCss.isConnected) document.head.append(looksCss);
+    if (on && !looksCss.isConnected) {
+      looksCss.addEventListener("load", dress, { once: true });   // layout 6 waits for its styles: see move() below
+      document.head.append(looksCss);
+    }
     for (const section of sections) {
       const look = on ? picks[section.key] || 1 : 1;
       if (on) section.node.dataset.kind = section.kind; else delete section.node.dataset.kind;
       if (look > 1) section.node.dataset.look = look; else delete section.node.dataset.look;
-      move(section, look === 6);
+      move(section, look === 6 && Boolean(looksCss.sheet));      // not before the styles are here, or what is in view would arrive unseen
       if (section.kind === "faq") {
         allOpen(section.node, look === 3);
         // layout 4 shows the open answer beside the questions, so one is always open to begin with
