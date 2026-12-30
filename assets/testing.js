@@ -2,7 +2,8 @@
 // Comments are shared by everyone: one Supabase table with no sign-in, whose rules are in comments.sql. Each comment
 // keeps the layout it was written in, Desktop or Phone. With the switch on, every section can also be shown in five
 // arrangements: 1 is the site as built, 2 to 6 are in layouts.css (4 and 5 are the bold ones, 6 is the one that moves), and a pick is shared by everyone (the "layouts"
-// table, layouts.sql). When testing ends, take this file's <script> out of the page: all of it goes with it.
+// table, layouts.sql). The Layouts button of the bar lists the layout of every section of every kind of page, to copy
+// or to download. When testing ends, take this file's <script> out of the page: all of it goes with it.
 (() => {
   if (window.top !== window.self) return;                        // never inside the admin's preview frame
   const script = document.currentScript;
@@ -29,6 +30,11 @@
       saveErr: "This was not saved. Check the connection and try again.",
       lost: "Its spot is not on screen at this width.",
       look: "Layout", lookErr: "Not saved",
+      looks: "Layouts", changed: (count, all) => `${count} of ${all} sections changed`, asBuilt: "as built", download: "Download",
+      pageHead: "Page heading", footer: "Footer", area: "Service area pages", case: "Case pages", shared: "one design for all of them",
+      kinds: { pillars: "The list of areas", caselist: "The list of cases", facts: "The case's details", bigquote: "Large quote" },
+      gone: "Not on the site now", reading: "Reading the pages", sheetTitle: "Kalyx website: the layout of every section",
+      pagesErr: "The pages could not be read. Check the connection, then press Refresh.",
     },
     ar: {
       testing: "اختبار", add: "تعليق", cancel: "إلغاء", comments: "التعليقات", pin: "تعليق",
@@ -43,6 +49,11 @@
       saveErr: "لم يُحفظ. تحقّق من الاتصال وحاول مجددًا.",
       lost: "موضعه غير ظاهر على هذا العرض.",
       look: "التخطيط", lookErr: "لم يُحفظ",
+      looks: "التخطيطات", changed: (count, all) => `الأقسام المعدَّلة: ${count} من ${all}`, asBuilt: "كما في الأصل", download: "تنزيل",
+      pageHead: "عنوان الصفحة", footer: "التذييل", area: "صفحات المجالات", case: "صفحات المشاريع", shared: "تصميم واحد لها كلها",
+      kinds: { pillars: "قائمة المجالات", caselist: "قائمة المشاريع", facts: "تفاصيل المشروع", bigquote: "اقتباس كبير" },
+      gone: "غير موجود في الموقع الآن", reading: "جارٍ قراءة الصفحات", sheetTitle: "موقع كاليكس: تخطيط كل قسم",
+      pagesErr: "تعذّرت قراءة الصفحات. تحقّق من الاتصال ثم اضغط «تحديث».",
     },
   }[lang];
 
@@ -53,6 +64,7 @@
     list: '<path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    looks: '<rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9.5h17M10 9.5V20"/>',
   };
 
   // ---- small tools. Text from the table only ever goes in as text, never as markup: anyone can write to it.
@@ -86,10 +98,11 @@
     { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(stamp));
   const layout = (item) => `${T[item.device]} · ${item.vw} ${T.px}`;
 
-  const page = (() => {                                          // "en/work.html": the page's place under the top folder
-    const path = location.pathname.slice(ROOT.pathname.length);
+  const pathOf = (url) => {                                      // "en/work.html": a page's place under the top folder
+    const path = url.pathname.slice(ROOT.pathname.length);
     return !path || path.endsWith("/") ? `${path}index.html` : path;
-  })();
+  };
+  const page = pathOf(location);
 
   const send = async (method, query, body, prefer, table = API) => {
     const response = await fetch(table + query, {
@@ -124,10 +137,11 @@
 
   // ---- the sections of this page. Pages built from one template (the eight areas, the cases) share their picks,
   // and so do the two languages. A section is named by its place on the page and styled by what it holds.
-  const TEMPLATE = (() => {
-    const name = page.replace(/^[a-z]{2}\//, "").replace(/\.html$/, "");
+  const templateOf = (path) => {                                 // "en/services/operations.html" is an "area"
+    const name = path.replace(/^[a-z]{2}\//, "").replace(/\.html$/, "");
     return name === "index" ? "home" : name.startsWith("services/") ? "area" : name.startsWith("work/") ? "case" : name;
-  })();
+  };
+  const TEMPLATE = templateOf(page);
   const KINDS = [                                                // the first mark a section is or holds names its kind
     ["hero", ".hero"], ["cta", ".cta"], ["footer", ".site-footer"], ["areahead", ".area-head"], ["head", ".page-head"],
     ["contact", ".request"], ["caselist", ".case-list"], ["cards", ".cards"], ["pillars", ".pillars"], ["stages", ".stages"],
@@ -135,11 +149,21 @@
     ["facts", ".wrap > .facts"], ["figures", ".figures"], ["testimonial", ".testimonial"], ["philosophy", ".split .quote"],
     ["bigquote", ".quote.big"], ["bullets", ".signs, .ticks"],
   ];
-  const sections = [...document.querySelectorAll("main > section, .site-footer")].map((node, index) => ({
-    node, toggle: null,
-    key: `${TEMPLATE}/${node.matches(".site-footer") ? "f" : index}`,
-    kind: (KINDS.find(([, mark]) => node.matches(mark) || node.querySelector(mark)) || ["text"])[0],
-  }));
+  const sectionsOf = (doc, template) => [...doc.querySelectorAll("main > section, .site-footer")].map((node, index) => {
+    const foot = node.matches(".site-footer");
+    return {
+      node, foot, number: index + 1,
+      key: `${template}/${foot ? "f" : index}`,
+      kind: (KINDS.find(([, mark]) => node.matches(mark) || node.querySelector(mark)) || ["text"])[0],
+    };
+  });
+  const sections = sectionsOf(document, TEMPLATE).map((section) => ({ ...section, toggle: null }));
+  const nameOf = ({ node, foot, kind }) => {                     // what a person would call the section
+    if (foot) return T.footer;
+    if (node.querySelector("h1")) return T.pageHead;             // the page's own title: on an area or a case it changes from page to page
+    const head = node.querySelector("h2.ruled, :scope > .wrap > h2");   // the section's own heading, not one of a row inside it
+    return head ? head.textContent.replace(/\s+/g, " ").trim() : T.kinds[kind] || kind;
+  };
   const valid = (list) => Object.fromEntries(Object.entries(list || {}).filter(([key, look]) => /^[a-z-]{2,24}\/(\d{1,2}|f)$/.test(key) && LAYOUTS.includes(look)));
 
   // ---- state
@@ -150,7 +174,9 @@
   let failed = false;                                            // the last load did not work
   let armed = false;                                             // the next click on the page places a comment
   let open = null;                                               // { id } of a comment, or { draft } being written
-  let panel = false, scope = "page", kind = "all", showResolved = false;
+  let panel = false;                                             // what the side sheet shows: nothing, "comments" or "looks"
+  let scope = "page", kind = "all", showResolved = false;
+  let site = null, siteFailed = false;                           // every kind of page with its sections, read when the Layouts sheet first opens
   const mine = new Set((() => { try { return JSON.parse(kept("kalyx-testing-mine")) || []; } catch { return []; } })());   // comments written in this browser
 
   const threads = () => rows.filter((row) => !row.parent_id)
@@ -170,8 +196,10 @@
     el("span", { class: "kt-track" }, el("span", { class: "kt-thumb" })), el("span", { text: T.testing }));
   const adder = el("button", { type: "button", onclick: () => arm(!armed) }, icon("comment"), el("span"));
   const counter = el("span", { class: "kt-count" });
-  const lister = el("button", { type: "button", onclick: () => { panel = !panel; draw(); } }, icon("list"), el("span", { text: T.comments }), counter);
-  const bar = el("div", { class: "kt-bar" }, switcher, adder, lister);
+  const lister = el("button", { type: "button", onclick: () => toggle("comments") }, icon("list"), el("span", { text: T.comments }), counter);
+  const looksCount = el("span", { class: "kt-count" });
+  const looker = el("button", { type: "button", onclick: () => toggle("looks") }, icon("looks"), el("span", { text: T.looks }), looksCount);
+  const bar = el("div", { class: "kt-bar" }, switcher, adder, lister, looker);
   const root = el("div", { class: "kt" }, layer, outline, bar, hint, card, side);
   layer.append(draftPin);
   const pins = new Map();
@@ -307,10 +335,12 @@
     root.classList.toggle("on", on);
     document.documentElement.classList.toggle("kt-on", on);        // the page moves its own corner button out of the bar's way
     switcher.setAttribute("aria-checked", String(on));
-    adder.hidden = lister.hidden = !on;
+    adder.hidden = lister.hidden = looker.hidden = !on;
     adder.setAttribute("aria-pressed", String(armed));
     adder.lastChild.textContent = armed ? T.cancel : T.add;
-    lister.setAttribute("aria-expanded", String(panel));
+    lister.setAttribute("aria-expanded", String(panel === "comments"));
+    looker.setAttribute("aria-expanded", String(panel === "looks"));
+    looksCount.textContent = String(Object.values(picks).filter((look) => look > 1).length);   // sections off layout 1
     counter.textContent = failed ? "!" : String(threads().filter((item) => item.page === page && !item.resolved).length);
     hint.hidden = !armed;
     hint.textContent = matchMedia("(pointer: coarse)").matches ? T.hintTouch : T.hint;
@@ -440,23 +470,24 @@
 
   const seg = (key, label, count, chosen, pick) => el("button", { class: "kt-seg", type: "button", "data-key": key, "aria-pressed": String(chosen), onclick: () => { pick(); draw(); } },
     el("span", { text: label }), el("i", { text: String(count) }));
-  const drawPanel = () => {
-    side.hidden = !on || !panel;
-    if (side.hidden) return side.replaceChildren();
-    const focused = side.contains(document.activeElement) ? document.activeElement.dataset.key : null;
-    const scrolled = side.querySelector(".kt-scroll")?.scrollTop || 0;
+  const topOf = (title) => el("header", { class: "kt-top" }, el("h2", { text: title }),
+    el("button", { class: "kt-x", type: "button", "data-key": "close", "aria-label": T.close, onclick: closePanel }, icon("close")));
+  const copier = (text, off) => {                                // "Copy all", which says "Copied" for a moment
+    const copy = el("button", { class: "kt-link", type: "button", "data-key": "copy", text: T.copy, disabled: off, onclick: async () => {
+      await copyText(text());
+      copy.textContent = T.copied;
+      setTimeout(() => { copy.textContent = T.copy; }, 2000);
+    } });
+    return copy;
+  };
+  const commentsList = () => {
     const every = threads();
     const visible = (list) => list.filter((item) => showResolved || !item.resolved);
     const scoped = every.filter((item) => scope === "all" || item.page === page);
     const list = shown(scoped);
     const check = el("input", { type: "checkbox", "data-key": "resolved", checked: showResolved, onchange: () => { showResolved = check.checked; draw(); } });
-    const copy = el("button", { class: "kt-link", type: "button", "data-key": "copy", text: T.copy, onclick: async () => {
-      await copyText(report());
-      copy.textContent = T.copied;
-      setTimeout(() => { copy.textContent = T.copy; }, 2000);
-    } });
-    side.replaceChildren(
-      el("header", { class: "kt-top" }, el("h2", { text: T.comments }), el("button", { class: "kt-x", type: "button", "data-key": "close", "aria-label": T.close, onclick: () => { panel = false; draw(); lister.focus(); } }, icon("close"))),
+    return [
+      topOf(T.comments),
       el("div", { class: "kt-segs" },
         seg("page", T.thisPage, visible(every.filter((item) => item.page === page)).length, scope === "page", () => { scope = "page"; }),
         seg("pages", T.allPages, visible(every).length, scope === "all", () => { scope = "all"; })),
@@ -475,8 +506,46 @@
             el("span", { class: "kt-excerpt", text: item.body, dir: "auto" }),
             el("span", { class: "kt-sub", dir: "auto", text: [item.resolved && T.resolved, item.replies.length && `${T.replies}: ${item.replies.length}`, item.page !== page && item.page].filter(Boolean).join(" · ") })))))
           : !failed && el("p", { class: "kt-empty", text: T.empty })),
-      el("footer", { class: "kt-foot" }, copy, el("button", { class: "kt-link", type: "button", "data-key": "refresh", text: T.refresh, onclick: load })),
-    );
+      el("footer", { class: "kt-foot" }, copier(report), el("button", { class: "kt-link", type: "button", "data-key": "refresh", text: T.refresh, onclick: load })),
+    ];
+  };
+
+  // The sheet of layouts: every kind of page, each of its sections, and the layout that section is in.
+  const lookOf = (key) => picks[key] || 1;
+  const sheetGroups = () => {                                    // the kinds of page, then any pick whose section is on no page now
+    const known = new Set(site.flatMap((group) => group.rows.map((row) => row.key)));
+    const gone = Object.keys(picks).filter((key) => picks[key] > 1 && !known.has(key)).sort();
+    return gone.length ? [...site, { name: T.gone, rows: gone.map((key) => ({ key, name: key, stray: true })) }] : site;
+  };
+  const changed = () => {                                        // "33 of 45 sections changed"
+    const rows = site.flatMap((group) => group.rows);
+    return T.changed(rows.filter((row) => lookOf(row.key) > 1).length, rows.length);
+  };
+  const looksSheet = () => [
+    topOf(T.looks),
+    site && el("p", { class: "kt-sum", text: changed() }),
+    el("div", { class: "kt-scroll" },
+      !site && (siteFailed ? el("p", { class: "kt-err", role: "alert", text: T.pagesErr }) : el("p", { class: "kt-empty", role: "status", text: T.reading })),
+      site && sheetGroups().map((group) => el("section", { class: "kt-group" },
+        el("h3", { text: group.name }),
+        group.shared && el("p", { class: "kt-note", text: T.shared }),
+        el("ol", {}, group.rows.map((row) => el("li", { "data-key": row.key, "data-layout": lookOf(row.key) },
+          el("span", { class: "kt-n", text: row.number || "" }),
+          el("span", { class: "kt-name", text: row.name, dir: "auto" }),
+          el("b", { text: `${T.look} ${lookOf(row.key)}` }))))))),
+    el("footer", { class: "kt-foot" },
+      copier(sheetText, !site),
+      el("button", { class: "kt-link", type: "button", "data-key": "download", text: T.download, disabled: !site, onclick: () => download(`kalyx-layouts-${stamp().slice(0, 10)}.txt`, sheetText()) }),
+      el("button", { class: "kt-link", type: "button", "data-key": "refresh", text: T.refresh, onclick: () => { load(); if (!site) survey(); } })),
+  ].filter(Boolean);
+
+  const drawPanel = () => {
+    side.hidden = !on || !panel;
+    if (side.hidden) return side.replaceChildren();
+    const focused = side.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+    const scrolled = side.querySelector(".kt-scroll")?.scrollTop || 0;
+    side.setAttribute("aria-label", panel === "looks" ? T.looks : T.comments);
+    side.replaceChildren(...(panel === "looks" ? looksSheet() : commentsList()));
     side.querySelector(".kt-scroll").scrollTop = scrolled;
     if (focused) side.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   };
@@ -499,6 +568,43 @@
       kept("kalyx-testing-looks", JSON.stringify(picks));
       failed = false;
     } catch { failed = true; }
+    draw(true);
+  };
+  const toggle = (name) => {                                     // the list of comments and the sheet of layouts take turns in one place
+    panel = panel === name ? false : name;
+    side.replaceChildren();                                      // so one does not open at the other's scroll position
+    draw();
+    if (panel === "looks" && !site) survey();
+  };
+  const closePanel = () => {
+    const back = panel === "looks" ? looker : lister;
+    panel = false;
+    draw();
+    back.focus();
+  };
+  // The kinds of page come from the menu, in its order. A kind that many pages share (the areas, the cases) is read
+  // from the first of them that its list page links to. Only this site's own pages are ever asked for.
+  const survey = async () => {
+    siteFailed = false;
+    draw(true);
+    const read = async (path) => {
+      const response = await fetch(new URL(path, ROOT));
+      if (!response.ok) throw new Error(String(response.status));
+      return new DOMParser().parseFromString(await response.text(), "text/html");
+    };
+    const group = (path, name, doc, shared) => ({
+      name, shared,
+      rows: sectionsOf(doc, templateOf(path)).map((section) => ({ key: section.key, number: section.foot ? "" : section.number, name: nameOf(section) })),
+    });
+    try {
+      const menu = [...document.querySelectorAll(".site-header nav a:not(.lang)")];
+      site = (await Promise.all(menu.map(async (link) => {
+        const path = pathOf(new URL(link.href)), doc = await read(path);
+        const inner = [...doc.querySelectorAll("main a[href]")].map((item) => pathOf(new URL(item.getAttribute("href"), new URL(path, ROOT))))
+          .find((linked) => linked.startsWith(path.replace(/\.html$/, "/")));
+        return [group(path, link.textContent.trim(), doc), inner && group(inner, T[templateOf(inner)] || templateOf(inner), await read(inner), true)];
+      }))).flat().filter(Boolean);
+    } catch { siteFailed = true; }
     draw(true);
   };
   const turn = (value) => {
@@ -561,6 +667,25 @@
     }
     return lines.join("\n");
   };
+  const stamp = () => new Date().toLocaleString("sv-SE").slice(0, 16);   // "2026-12-30 14:05", by this computer's clock
+  const sheetText = () => {                                      // the sheet of layouts as plain text, to paste to whoever makes the picks final
+    const lines = [T.sheetTitle, `${stamp()} · ${changed()}`];
+    for (const group of sheetGroups()) {
+      lines.push("", group.shared ? `${group.name} (${T.shared})` : group.name);
+      for (const row of group.rows) {
+        const look = lookOf(row.key);
+        lines.push(`  ${String(row.number || "").padStart(2)}${row.number ? "." : " "} ${row.name} · ${T.look} ${look}${look === 1 ? `, ${T.asBuilt}` : ""}${row.stray ? "" : `  [${row.key}]`}`);
+      }
+    }
+    return lines.join("\n");
+  };
+  const download = (name, text) => {
+    const link = el("a", { href: URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" })), download: name });
+    root.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
   const copyText = async (text) => {
     try { await navigator.clipboard.writeText(text); } catch {
       const box = el("textarea", { class: "sr" });
@@ -593,7 +718,7 @@
     if (event.key === "Escape") {
       if (armed) arm(false);
       else if (open) shut();
-      else if (panel) { panel = false; draw(); lister.focus(); }
+      else if (panel) closePanel();
       return;
     }
     const field = event.target.closest && event.target.closest("input, textarea, select, [contenteditable]");
