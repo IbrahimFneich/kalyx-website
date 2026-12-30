@@ -95,9 +95,10 @@ With Testing on, each section (and the footer) carries a small "Layout 1 to 6" s
   - *Under the pointer.* An area, a case, a value: a field wipes down over it and its words turn. Only on devices with a pointer.
   - *Reduced motion.* Every `wait` rule and every animation is inside `prefers-reduced-motion: no-preference`. With reduced motion the arrangement is still and complete.
 - **A comment says which layout it was made on**, at the end of its "on:" line.
+- **The Layouts button** of the bar opens a sheet that lists every kind of page, each of its sections by number and name, and the layout that section is in. A section still on layout 1 is set in grey, and the number on the button is how many sections are off layout 1. **Copy all** puts the list on the clipboard as plain text, each line ending with the section's key in brackets (`[home/3]`); **Download** saves the same text as `kalyx-layouts-<date>.txt`. The sheet names the sections by reading the site's own pages when it is first opened: the pages of the menu, plus the first area page and the first case page they link to. A pick whose section is on no page any more is listed last, under "Not on the site now".
 - **To make a pick the real design**, move that layout's rules from `layouts.css` into `site.css` as the section's normal rules, then delete the block and the section's row.
 
-To end testing, take the `testing.js` line out of `shell()` in `build.py`. The switch, the pins, the list and the layout switches go with it.
+To end testing, take the `testing.js` line out of `shell()` in `build.py`. The switch, the pins, the list, the layout switches and the Layouts sheet go with it.
 
 ## The request form
 
